@@ -3,7 +3,7 @@ import { createContext, useContext, useState } from "react";
 const DrawContext = createContext();
 
 const DrawProvider = ({ children }) => {
-  const [tool, setTool] = useState("pencil");
+  const [tool, setTool] = useState("selection");
   const [color, setColor] = useState("#ffffff");
   const [selectedIds, setSelectedIds] = useState([]);
 

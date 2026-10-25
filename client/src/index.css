@@ -12,6 +12,13 @@
   --hero-clip: polygon(100% 26%,100% 100%,33% 100%,32% 70%,0% 70%,0% 0%,74% 0%,74% 26%);
 } */
 
+:root {
+  --gradient-brand: linear-gradient(135deg,
+      #6b7340 0%,
+      #8a9550 50%,
+      #b1c36b 100%);
+}
+
 @layer utilities {
   .clip-hero {
     clip-path: polygon(100% 26%, 100% 100%, 33% 100%, 32% 70%, 0% 70%, 0% 0%, 74% 0%, 74% 26%);
