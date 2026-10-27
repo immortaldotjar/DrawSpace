@@ -7,7 +7,6 @@
   src: url(./assets/Handrawn.ttf);
 }
 
-
 /* :root {
   --hero-clip: polygon(100% 26%,100% 100%,33% 100%,32% 70%,0% 70%,0% 0%,74% 0%,74% 26%);
 } */
@@ -23,6 +22,7 @@
   .clip-hero {
     clip-path: polygon(100% 26%, 100% 100%, 33% 100%, 32% 70%, 0% 70%, 0% 0%, 74% 0%, 74% 26%);
   }
+
 }
 
 @theme {
@@ -54,10 +54,12 @@ body {
 
 
 @layer components {
+
+  
   .frame {
     @apply p-md md:p-sm;
   }
-
+  
   .surface {
     @apply rounded-xl;
   }
@@ -71,7 +73,7 @@ body {
   }
 
   .pill {
-    @apply rounded-[10px] px-lg py-xs;
+    @apply rounded-[8px] px-lg py-xs;
   }
 
   .stack-sm {
@@ -133,4 +135,13 @@ body {
   .text-muted {
     @apply text-neutral-500;
   }
+
+  .input {
+    @apply bg-neutral-900 border border-neutral-700 rounded-[8px] px-3 py-2 text-sm w-70 text-neutral-100 outline-none focus:border-neutral-400;
+  }
+
+  .auth-card {
+    @apply rounded-md p-lg bg-neutral-900 w-fit flex flex-col gap-md border-2 border-white/20;
+  }
+
 }
