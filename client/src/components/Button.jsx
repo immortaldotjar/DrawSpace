@@ -1,17 +1,16 @@
-import React from "react";
+import React from "react"
 
-const Button = ({ children, onClick, variant = "primary", className = "" }) => {
+const Button = ({ children, type = "button", onClick, variant = "primary", className = "" }) => {
   const variants = {
-    primary: "btn-dark",
+    primary: "btn-dark ",
     outline: "btn-outline",
-    
-  };
+  }
 
   return (
-    <button onClick={onClick} className={`pill text-sm font-medium ${variants[variant]} ${className}`}>
+    <button type={type} onClick={onClick} className={`pill text-sm font-medium bg-white/10 ${variants[variant]} ${className}`}>
       {children}
     </button>
-  );
-};
+  )
+}
 
-export default Button;
+export default Button
