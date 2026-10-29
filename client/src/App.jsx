@@ -1,7 +1,9 @@
 import { Routes, Route, Navigate } from "react-router";
 import Home from "./pages/Home.jsx";
 import Board from "./pages/Board.jsx";
-import AuthPage from "./pages/AuthPage.jsx";
+import AuthLayout from "./layouts/AuthLayout.jsx";
+import Signin from "./components/AuthComps/Signin.jsx";
+import Signup from "./components/AuthComps/Signup.jsx";
 import { useVisit } from "./context/VisitContext.jsx";
 
 const App = () => {
@@ -22,8 +24,11 @@ const App = () => {
         }
       />
       <Route path="/board" element={<Board />} />
-      <Route path="/login" element={<AuthPage mode="login" />} />
-      <Route path="/signup" element={<AuthPage mode="signup" />} />
+
+      <Route element={<AuthLayout />}>
+        <Route path="/signin" element={<Signin />} />
+        <Route path="/signup" element={<Signup />} />
+      </Route>
     </Routes>
   );
 };
