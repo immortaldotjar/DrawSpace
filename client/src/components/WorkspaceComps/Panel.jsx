@@ -10,7 +10,7 @@ const Panel = ({ open, workspaces, activeId, onSelect, onCreate }) => {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -12 }}
                     transition={{ duration: 0.15 }}
-                    className="fixed top-16 left-xl surface panel shadow-panel z-20 w-48 flex flex-col gap-xs p-xs"
+                    className="fixed top-15 left-xs surface panel shadow-panel z-20 w-48 flex flex-col gap-xs p-xs scroll"
                 >
                     <div className="row-sm justify-between px-xs">
                         <p className="text-xs text-muted">Workspaces</p>
@@ -19,9 +19,7 @@ const Panel = ({ open, workspaces, activeId, onSelect, onCreate }) => {
                         </button>
                     </div>
 
-                    <div className="divider-x" />
-
-                    <div className="flex flex-col gap-xs max-h-64 overflow-y-auto">
+                    <div className="flex flex-col gap-xs max-h-64 overflow-y-auto scroll">
                         {workspaces.length === 0 && (
                             <p className="text-xs text-muted px-xs py-sm">No boards yet</p>
                         )}

@@ -30,7 +30,12 @@ const Board = () => {
       const res = await api.get("/boards", {
         headers: { Authorization: `Bearer ${token}` },
       })
-      setWorkspaces(res.data.map((b) => ({ id: b._id, name: b.name })))
+      setWorkspaces(res.data.map((b) => (
+        {
+          id: b._id,
+          name: b.name
+        })
+      ))
     }
 
     fetchBoards()
@@ -48,6 +53,9 @@ const Board = () => {
         localStorage.setItem("drawspace_elements", JSON.stringify(elements))
       }
       dirtyRef.current = false
+
+
+      
     }, 300)
 
     return () => clearTimeout(timeout)
