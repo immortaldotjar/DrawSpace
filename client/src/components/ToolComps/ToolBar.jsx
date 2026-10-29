@@ -39,7 +39,7 @@ const Toolbar = ({ onClear }) => {
         onClear()
     }
     return (
-        <div className="fixed top-md left-xl -translate-x-1/2 surface panel row-sm flex-col shadow-panel z-10">
+        <div className="fixed top-16 left-xl -translate-x-1/2 surface panel row-sm flex-col shadow-panel z-10">
             {tools.map((t) => (
                 <ToolButton key={t.name} label={t.label} active={tool === t.name} onClick={() => handleToolSelect(t.name)} />
             ))}

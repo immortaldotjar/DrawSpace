@@ -4,6 +4,7 @@ import cors from "cors";
 import db from "./config/db.js";
 import dotenv from "dotenv"
 import authRoutes from "./routes/authRoutes.js"
+import boardRoutes from "./routes/boardRoutes.js"
 
 
 dotenv.config()
@@ -19,6 +20,7 @@ app.get("/api/health", (req, res) => {
 })
 
 app.use("/api/auth", authRoutes)
+app.use("/api/boards", boardRoutes)
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
