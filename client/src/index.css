@@ -117,7 +117,7 @@ body {
   }
 
   .divider-x {
-    @apply w-8 h-px bg-neutral-100/10 my-xs;
+    @apply w-8 h-px bg-neutral-100/10 my-[6px];
   }
 
   .canvas-full {
@@ -144,4 +144,14 @@ body {
     @apply rounded-md p-lg bg-neutral-900 w-fit flex flex-col gap-md border-2 border-white/20;
   }
 
+
+  .work-btn{
+    @apply w-12 h-12 rounded-[8px] flex items-center justify-center text-sm font-medium bg-[#232329] 
+  }
+
+  .scroll{
+    @apply scrollbar-thumb-white scrollbar-thin
+  }
+
 }
+

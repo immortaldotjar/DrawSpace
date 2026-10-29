@@ -8,4 +8,4 @@ const ToolButton = ({ label, active, onClick }) => {
     );
 };
 
-export default ToolButton;
+export default ToolButton

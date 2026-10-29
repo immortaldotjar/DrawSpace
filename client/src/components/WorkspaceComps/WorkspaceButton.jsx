@@ -1,10 +1,12 @@
-import { PiSidebarSimple } from "react-icons/pi"
+import { FaBars } from "react-icons/fa"
 
 const WorkspaceButton = ({ onClick }) => {
     return (
-        <button onClick={onClick} className="fixed top-md left-xl -translate-x-1/2 btn-icon btn-icon-idle surface shadow-panel z-20">
-            <PiSidebarSimple />
-        </button>
+        <div className="fixed top-1.5 left-xs">
+            <button onClick={onClick} className="work-btn text-white shadow-panel z-20 hover:bg-white/10">
+                <FaBars />
+            </button>
+        </div>
     )
 }
 
