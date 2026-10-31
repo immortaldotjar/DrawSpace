@@ -3,8 +3,8 @@ import mongoose from "mongoose";
 import cors from "cors";
 import db from "./config/db.js";
 import dotenv from "dotenv"
-import authRoutes from "./routes/authRoutes.js"
-import boardRoutes from "./routes/boardRoutes.js"
+import authRoute from "./routes/authRoutes.js"
+import boardRoute from "./routes/boardRoutes.js"
 
 
 dotenv.config()
@@ -19,8 +19,8 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok" })
 })
 
-app.use("/api/auth", authRoutes)
-app.use("/api/boards", boardRoutes)
+app.use("/api/auth", authRoute)
+app.use("/api/boards", boardRoute)
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

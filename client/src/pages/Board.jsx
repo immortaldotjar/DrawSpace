@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
+import { useNavigate } from "react-router"
 import toast from "react-hot-toast"
 import Toolbar from "../components/ToolComps/ToolBar"
 import Canvas from "../components/CanvasComps/Canvas"
@@ -6,110 +7,40 @@ import { DrawProvider } from "../context/DrawContext"
 import ZoomControl from "../components/ToolComps/ZoomControl"
 import { ViewportProvider } from "../context/ViewportContext"
 import { useAuth } from "../context/AuthContext"
-import api from "../../api/axios"
+import { useWorkspaces } from "../hooks/useWorkspace"
 import WorkspaceButton from "../components/WorkspaceComps/WorkspaceButton"
 import Panel from "../components/WorkspaceComps/Panel"
+import SyncStatus from "../components/WorkspaceComps/SyncStatus"
 
 const Board = () => {
-  const { user, token } = useAuth()
-  const [elements, setElements] = useState([])
+  const { user, token, logout } = useAuth()
+  const navigate = useNavigate()
   const [panelOpen, setPanelOpen] = useState(false)
-  const [workspaces, setWorkspaces] = useState([])
-  const [activeId, setActiveId] = useState(null)
-  const dirtyRef = useRef(false)
-
-  useEffect(() => {
-    const saved = localStorage.getItem("drawspace_elements")
-    if (saved) setElements(JSON.parse(saved))
-  }, [])
-
-  useEffect(() => {
-    if (!user) return
-
-    const fetchBoards = async () => {
-      const res = await api.get("/boards", {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-      setWorkspaces(res.data.map((b) => (
-        {
-          id: b._id,
-          name: b.name
-        })
-      ))
-    }
-
-    fetchBoards()
-  }, [user, token])
-
-  useEffect(() => {
-    dirtyRef.current = true
-
-    const timeout = setTimeout(async () => {
-      if (activeId) {
-        await api.put(`/boards/${activeId}`, { elements }, {
-          headers: { Authorization: `Bearer ${token}` },
-        })
-      } else {
-        localStorage.setItem("drawspace_elements", JSON.stringify(elements))
-      }
-      dirtyRef.current = false
-
-
-      
-    }, 300)
-
-    return () => clearTimeout(timeout)
-  }, [elements, activeId, token])
-
-  const saveBeforeSwitch = async () => {
-    if (!dirtyRef.current) return
-
-    toast("Saving your changes before switching...")
-
-    if (activeId) {
-      await api.put(`/boards/${activeId}`, { elements }, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-    } else {
-      localStorage.setItem("drawspace_elements", JSON.stringify(elements))
-    }
-
-    dirtyRef.current = false
-  }
+  const { elements, setElements, workspaces, activeId, selectWorkspace, createWorkspace, syncPending } = useWorkspaces(user, token)
 
   const handleClear = () => setElements([])
 
-  const handleCreateWorkspace = async () => {
-    await saveBeforeSwitch()
+  const handleSelect = async (id) => {
+    if (await selectWorkspace(id)) setPanelOpen(false)
+  }
 
-    const res = await api.post("/boards", {
-      name: `Board ${workspaces.length + 1}`,
-      elements: [],
-    }, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-
-    setWorkspaces((prev) => [...prev, { id: res.data._id, name: res.data.name }])
-    setActiveId(res.data._id)
-    setElements([])
+  const handleCreate = () => {
+    createWorkspace()
     setPanelOpen(false)
   }
 
-  const handleSelectWorkspace = async (id) => {
-    if (id === activeId) {
-      setPanelOpen(false)
+  const handleSignout = async () => {
+    if (!(await syncPending())) {
+      toast.error(
+        navigator.onLine
+          ? "Some changes haven't synced yet. Try again in a moment."
+          : "You're offline. Reconnect so your changes can sync before signing out."
+      )
       return
     }
 
-    await saveBeforeSwitch()
-
-    const res = await api.get(`/boards/${id}`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-
-    setActiveId(id)
-    setElements(res.data.elements)
-    setPanelOpen(false)
+    logout()
+    navigate("/signin")
   }
 
   return (
@@ -123,9 +54,12 @@ const Board = () => {
                 open={panelOpen}
                 workspaces={workspaces}
                 activeId={activeId}
-                onSelect={handleSelectWorkspace}
-                onCreate={handleCreateWorkspace}
+                userName={user.name}
+                onSelect={handleSelect}
+                onCreate={handleCreate}
+                onSignout={handleSignout}
               />
+              <SyncStatus />
             </>
           )}
           {!panelOpen && <Toolbar onClear={handleClear} />}

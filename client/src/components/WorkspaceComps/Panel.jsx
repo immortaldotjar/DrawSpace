@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "motion/react"
 import { PiPlus } from "react-icons/pi"
 
-const Panel = ({ open, workspaces, activeId, onSelect, onCreate }) => {
+const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onSignout }) => {
     return (
         <AnimatePresence>
             {open && (
@@ -33,6 +33,14 @@ const Panel = ({ open, workspaces, activeId, onSelect, onCreate }) => {
                                 {ws.name}
                             </button>
                         ))}
+                    </div>
+                    <div className="divider-x" />
+
+                    <div className="row-sm justify-between px-xs">
+                        <p className="text-xs text-muted truncate">{userName}</p>
+                        <button onClick={onSignout} className="text-xs text-neutral-100 hover:underline">
+                            Sign out
+                        </button>
                     </div>
                 </motion.div>
             )}

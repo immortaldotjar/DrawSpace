@@ -1,9 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Delicious+Handrawn&display=swap');
 
 @import "tailwindcss";
 
 @font-face {
-  font-family: Handrawn;
+  font-family: "Handrawn";
   src: url(./assets/Handrawn.ttf);
 }
 
