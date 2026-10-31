@@ -3,11 +3,11 @@ import jwt from "jsonwebtoken"
 import User from "../models/User.js"
 import protect from "../middleware/authMiddleware.js"
 
-const router = express.Router()
+const authRoute = express.Router()
 
 const generateToken = (id) => jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "30d" })
 
-router.post("/signup", async (req, res) => {
+authRoute.post("/signup", async (req, res) => {
     try {
         const { name, email, password } = req.body
 
@@ -31,7 +31,7 @@ router.post("/signup", async (req, res) => {
     }
 })
 
-router.post("/signin", async (req, res) => {
+authRoute.post("/signin", async (req, res) => {
     try {
         const { email, password } = req.body
 
@@ -51,8 +51,8 @@ router.post("/signin", async (req, res) => {
     }
 })
 
-router.get("/me", protect, (req, res) => {
+authRoute.get("/me", protect, (req, res) => {
     res.json(req.user)
 })
 
-export default router
+export default authRoute

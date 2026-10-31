@@ -1,10 +1,11 @@
 import express from "express"
+import mongoose from "mongoose"
 import Board from "../models/Board.js"
 import protect from "../middleware/authMiddleware.js"
 
-const router = express.Router()
+const boardRoute = express.Router()
 
-router.get("/", protect, async (req, res) => {
+boardRoute.get("/", protect, async (req, res) => {
     try {
         const boards = await Board.find({ user: req.user._id }).select("name updatedAt")
         res.json(boards)
@@ -13,18 +14,12 @@ router.get("/", protect, async (req, res) => {
     }
 })
 
-router.post("/", protect, async (req, res) => {
+boardRoute.get("/:id", protect, async (req, res) => {
     try {
-        const { name, elements } = req.body
-        const board = await Board.create({ user: req.user._id, name, elements: elements || [] })
-        res.status(201).json(board)
-    } catch (err) {
-        res.status(500).json({ message: err.message })
-    }
-})
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(400).json({ message: "Invalid board id" })
+        }
 
-router.get("/:id", protect, async (req, res) => {
-    try {
         const board = await Board.findOne({ _id: req.params.id, user: req.user._id })
         if (!board) return res.status(404).json({ message: "Board not found" })
         res.json(board)
@@ -33,19 +28,29 @@ router.get("/:id", protect, async (req, res) => {
     }
 })
 
-router.put("/:id", protect, async (req, res) => {
+boardRoute.put("/:id", protect, async (req, res) => {
     try {
-        const { elements } = req.body
+        const { name, elements } = req.body
+
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(400).json({ message: "Invalid board id" })
+        }
+
+        if (!Array.isArray(elements)) {
+            return res.status(400).json({ message: "Elements must be a list" })
+        }
+
         const board = await Board.findOneAndUpdate(
             { _id: req.params.id, user: req.user._id },
-            { elements },
-            { new: true }
+            { $set: { elements }, $setOnInsert: { name: name || "Untitled board" } },
+            { new: true, upsert: true }
         )
-        if (!board) return res.status(404).json({ message: "Board not found" })
+
         res.json(board)
     } catch (err) {
+        if (err.code === 11000) return res.status(409).json({ message: "Board id already in use" })
         res.status(500).json({ message: err.message })
     }
 })
 
-export default router
+export default boardRoute

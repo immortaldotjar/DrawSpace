@@ -1,15 +1,45 @@
 import { createContext, useContext, useEffect, useState } from "react"
 import api from "../../api/axios"
 
+import { clearBoardCache } from "../components/WorkspaceComps/boardStorage"
 const AuthContext = createContext()
 
+const readCachedUser = () => {
+  try {
+    return JSON.parse(localStorage.getItem("drawspace_user"))
+  } catch {
+    return null
+  }
+}
+
 const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null)
   const [token, setToken] = useState(localStorage.getItem("drawspace_token"))
+  const [user, setUser] = useState(() => (localStorage.getItem("drawspace_token") ? readCachedUser() : null))
   const [loading, setLoading] = useState(true)
 
+  const saveProfile = ({ _id, name, email }) => {
+    const profile = { _id, name, email }
+    localStorage.setItem("drawspace_user", JSON.stringify(profile))
+    setUser(profile)
+  }
+
+  const saveSession = (data) => {
+    localStorage.setItem("drawspace_token", data.token)
+    saveProfile(data)
+    setToken(data.token)
+  }
+
+    const clearSession = () => {
+    localStorage.removeItem("drawspace_token")
+    localStorage.removeItem("drawspace_user")
+    clearBoardCache()
+    setToken(null)
+    setUser(null)
+  }
+
+
   useEffect(() => {
-    const loadUser = async () => {
+    const verify = async () => {
       if (!token) {
         setLoading(false)
         return
@@ -18,34 +48,27 @@ const AuthProvider = ({ children }) => {
         const res = await api.get("/auth/me", {
           headers: { Authorization: `Bearer ${token}` },
         })
-        setUser(res.data)
+        saveProfile(res.data)
       } catch (err) {
-        localStorage.removeItem("drawspace_token")
-        setToken(null)
+        if (err.response?.status === 401) clearSession()
       }
       setLoading(false)
     }
-    loadUser()
+    verify()
   }, [token])
 
   const signin = async (email, password) => {
     const res = await api.post("/auth/signin", { email, password })
-    localStorage.setItem("drawspace_token", res.data.token)
-    setToken(res.data.token)
-    setUser(res.data)
+    saveSession(res.data)
   }
 
   const signup = async (name, email, password) => {
     const res = await api.post("/auth/signup", { name, email, password })
-    localStorage.setItem("drawspace_token", res.data.token)
-    setToken(res.data.token)
-    setUser(res.data)
+    saveSession(res.data)
   }
 
   const logout = () => {
-    localStorage.removeItem("drawspace_token")
-    setToken(null)
-    setUser(null)
+    clearSession()
   }
 
   return (
