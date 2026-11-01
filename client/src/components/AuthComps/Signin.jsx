@@ -14,12 +14,18 @@ const Signin = () => {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError("")
+
+    if (!email.trim() || !password) {
+      setError("Email and password are required")
+      return
+    }
+
     try {
       await signin(email, password)
       navigate("/board")
     } catch (err) {
       const status = err.response?.status
-      if (status === 400 || status === 401) {
+      if (status === 400 || status === 401 || status === 429) {
         setError(err.response.data.message)
       } else if (!err.response) {
         setError("You seem to be offline. Please check your connection.")

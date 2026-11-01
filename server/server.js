@@ -1,27 +1,38 @@
-import express from "express";
-import mongoose from "mongoose";
-import cors from "cors";
-import db from "./config/db.js";
+import express from "express"
+import cors from "cors"
+import helmet from "helmet"
 import dotenv from "dotenv"
-import authRoute from "./routes/authRoutes.js"
-import boardRoute from "./routes/boardRoutes.js"
-
+import db from "./config/db.js"
+import authRoutes from "./routes/authRoutes.js"
+import boardRoutes from "./routes/boardRoutes.js"
 
 dotenv.config()
 db()
-const app = express();
+
+
+const app = express()
 const PORT = process.env.PORT
 
-app.use(cors({ origin: process.env.CLIENT_URL }));
-app.use(express.json());
+app.set("trust proxy", 1)
+app.use(helmet({
+  crossOriginResourcePolicy: {
+    policy: "cross-origin"
+  }
+}))
+
+
+app.use(cors({
+  origin: process.env.CLIENT_URL
+}))
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" })
 })
 
-app.use("/api/auth", authRoute)
-app.use("/api/boards", boardRoute)
+app.use("/api/auth", express.json({ limit: "10kb" }), authRoutes)
+app.use("/api/boards", express.json({ limit: "10mb" }), boardRoutes)
+
 
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Server running on http://localhost:${PORT}`)
 })

@@ -16,7 +16,7 @@ const Board = () => {
   const { user, token, logout } = useAuth()
   const navigate = useNavigate()
   const [panelOpen, setPanelOpen] = useState(false)
-  const { elements, setElements, workspaces, activeId, selectWorkspace, createWorkspace, syncPending } = useWorkspaces(user, token)
+  const { elements, setElements, workspaces, activeId, selectWorkspace, createWorkspace, renameWorkspace, deleteWorkspace, syncPending } = useWorkspaces(user, token)
 
   const handleClear = () => setElements([])
 
@@ -57,7 +57,12 @@ const Board = () => {
                 userName={user.name}
                 onSelect={handleSelect}
                 onCreate={handleCreate}
+                
                 onSignout={handleSignout}
+
+
+                onRename={renameWorkspace}
+                onDelete={deleteWorkspace}
               />
               <SyncStatus />
             </>

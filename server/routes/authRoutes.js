@@ -2,23 +2,35 @@ import express from "express"
 import jwt from "jsonwebtoken"
 import User from "../models/User.js"
 import protect from "../middleware/authMiddleware.js"
+import { signinLimiter, signupLimiter } from "../middleware/rateLimitMiddleware.js"
 
-const authRoute = express.Router()
+const authRoutes = express.Router()
 
 const generateToken = (id) => jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "30d" })
 
-authRoute.post("/signup", async (req, res) => {
+authRoutes.post("/signup", signupLimiter, async (req, res) => {
     try {
-        const { name, email, password } = req.body
+        const { name, email, password } = req.body ?? {}
 
-        if (!name || !email || !password) {
+        if (typeof name !== "string" || typeof email !== "string" || typeof password !== "string") {
             return res.status(400).json({ message: "All fields are required" })
         }
+        if (!name.trim() || !email.trim() || !password) {
+            return res.status(400).json({ message: "All fields are required" })
+        }
+        if (password.length < 8) {
+            return res.status(400).json({ message: "Password must be at least 8 characters" })
+        }
+        if (password.length > 72) {
+            return res.status(400).json({ message: "Password must be 72 characters or less" })
+        }
 
-        const existing = await User.findOne({ email })
+        const cleanEmail = email.trim().toLowerCase()
+
+        const existing = await User.findOne({ email: cleanEmail })
         if (existing) return res.status(400).json({ message: "Email already registered" })
 
-        const user = await User.create({ name, email, password })
+        const user = await User.create({ name: name.trim(), email: cleanEmail, password })
 
         res.status(201).json({
             _id: user._id,
@@ -27,15 +39,20 @@ authRoute.post("/signup", async (req, res) => {
             token: generateToken(user._id),
         })
     } catch (err) {
-        res.status(500).json({ message: err.message })
+        if (err.code === 11000) return res.status(400).json({ message: "Email already registered" })
+        res.status(500).json({ message: "Server error" })
     }
 })
 
-authRoute.post("/signin", async (req, res) => {
+authRoutes.post("/signin", signinLimiter, async (req, res) => {
     try {
-        const { email, password } = req.body
+        const { email, password } = req.body ?? {}
 
-        const user = await User.findOne({ email })
+        if (typeof email !== "string" || typeof password !== "string") {
+            return res.status(400).json({ message: "Email and password are required" })
+        }
+
+        const user = await User.findOne({ email: email.trim().toLowerCase() })
         if (!user || !(await user.matchPassword(password))) {
             return res.status(401).json({ message: "Invalid email or password" })
         }
@@ -47,12 +64,12 @@ authRoute.post("/signin", async (req, res) => {
             token: generateToken(user._id),
         })
     } catch (err) {
-        res.status(500).json({ message: err.message })
+        res.status(500).json({ message: "Server error" })
     }
 })
 
-authRoute.get("/me", protect, (req, res) => {
+authRoutes.get("/me", protect, (req, res) => {
     res.json(req.user)
 })
 
-export default authRoute
+export default authRoutes
