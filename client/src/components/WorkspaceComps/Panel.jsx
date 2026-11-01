@@ -1,7 +1,11 @@
 import { motion, AnimatePresence } from "motion/react"
 import { PiPlus } from "react-icons/pi"
 
-const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onSignout }) => {
+
+import BoardItem from "./BoardItem"
+
+const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onRename, onDelete, onSignout }) => {
+
     return (
         <AnimatePresence>
             {open && (
@@ -25,13 +29,14 @@ const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onSig
                         )}
 
                         {workspaces.map((ws) => (
-                            <button
+                            <BoardItem
                                 key={ws.id}
-                                onClick={() => onSelect(ws.id)}
-                                className={`text-left text-sm px-sm py-xs rounded-[8px] transition ${ws.id === activeId ? "bg-white/10 text-white" : "text-neutral-100 hover:bg-white/10"}`}
-                            >
-                                {ws.name}
-                            </button>
+                                board={ws}
+                                active={ws.id === activeId}
+                                onSelect={onSelect}
+                                onRename={onRename}
+                                onDelete={onDelete}
+                            />
                         ))}
                     </div>
                     <div className="divider-x" />

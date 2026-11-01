@@ -11,6 +11,8 @@ import {
     clearPending,
     saveBoardEdit,
     createBoardId,
+
+    removeBoard
 } from "../components/WorkspaceComps/boardStorage"
 
 const LOCAL_KEY = "drawspace_elements"
@@ -34,16 +36,19 @@ const useWorkspaces = (user, token) => {
 
     const persist = (id, list) => {
         if (id === null) localStorage.setItem(LOCAL_KEY, JSON.stringify(list))
-        else saveBoardEdit(id, list)
+        else if (getBoards().some((board) => board.id === id)) saveBoardEdit(id, list)
     }
 
     const syncBoard = async (id) => {
         if (!getPending().includes(id)) return
-        const sent = JSON.stringify(getBoardElements(id))
+        const current = getBoardElements(id)
+        if (current === null) return
+        const sent = JSON.stringify(current)
         const name = getBoards().find((board) => board.id === id)?.name
         try {
-            await api.put(`/boards/${id}`, { name, elements: JSON.parse(sent) }, { headers })
-            if (JSON.stringify(getBoardElements(id)) === sent) clearPending(id)
+            await api.put(`/boards/${id}`, { name, elements: current }, { headers })
+            const sameName = getBoards().find((board) => board.id === id)?.name === name
+            if (sameName && JSON.stringify(getBoardElements(id)) === sent) clearPending(id)
         } catch { }
     }
 
@@ -82,9 +87,13 @@ const useWorkspaces = (user, token) => {
         const loadBoards = async () => {
             try {
                 const res = await api.get("/boards", { headers })
-                const serverList = res.data.map((b) => ({ id: b._id, name: b.name }))
                 const pending = getPending()
-                const localOnly = getBoards().filter(
+                const local = getBoards()
+                const serverList = res.data.map((b) => ({
+                    id: b._id,
+                    name: (pending.includes(b._id) && local.find((l) => l.id === b._id)?.name) || b.name,
+                }))
+                const localOnly = local.filter(
                     (board) => pending.includes(board.id) && !serverList.some((s) => s.id === board.id)
                 )
                 const list = [...serverList, ...localOnly]
@@ -147,7 +156,52 @@ const useWorkspaces = (user, token) => {
         if (!navigator.onLine) toast("Board created offline. It will sync when you're back online.")
     }
 
-    return { elements, setElements, workspaces, activeId, selectWorkspace, createWorkspace, syncPending }
+    const renameWorkspace = (id, name) => {
+        const clean = name.trim().slice(0, 50)
+        const current = workspaces.find((board) => board.id === id)
+        if (!clean || !current || clean === current.name) return
+
+        const list = workspaces.map((board) => (board.id === id ? { ...board, name: clean } : board))
+        saveBoards(list)
+        setWorkspaces(list)
+        markPending(id)
+        syncBoard(id)
+    }
+
+
+
+    const deleteWorkspace = async (id) => {
+        try {
+            await api.delete(`/boards/${id}`, { headers })
+        } catch {
+            toast.error(
+                navigator.onLine
+                    ? "Couldn't delete the board. Try again."
+                    : "You're offline. Connect to the internet to delete a board."
+            )
+            return
+        }
+
+        const list = getBoards().filter((board) => board.id !== id)
+        saveBoards(list)
+        setWorkspaces(list)
+        removeBoard(id)
+
+        if (id !== activeIdRef.current) return
+
+        if (!list[0] || !(await selectWorkspace(list[0].id))) {
+            setActiveId(null)
+            setElements([])
+        }
+    }
+
+    return {
+        elements, setElements, workspaces, activeId,
+        selectWorkspace,
+        createWorkspace, renameWorkspace,
+        deleteWorkspace, syncPending
+    }
+
 }
 
 export { useWorkspaces }

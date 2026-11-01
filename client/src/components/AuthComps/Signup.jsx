@@ -15,12 +15,22 @@ const Signup = () => {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError("")
+
+    if (!name.trim() || !email.trim() || !password) {
+      setError("All fields are required")
+      return
+    }
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters")
+      return
+    }
+
     try {
       await signup(name, email, password)
       navigate("/board")
     } catch (err) {
       const status = err.response?.status
-      if (status === 400 || status === 401) {
+      if (status === 400 || status === 429) {
         setError(err.response.data.message)
       } else if (!err.response) {
         setError("You seem to be offline. Please check your connection.")

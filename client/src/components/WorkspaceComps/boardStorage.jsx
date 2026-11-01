@@ -54,6 +54,11 @@ const clearBoardCache = () => {
     notifyPending()
 }
 
+const removeBoard = (id) => {
+    localStorage.removeItem(boardKey(id))
+    clearPending(id)
+}
+
 export {
     PENDING_EVENT,
     getBoards,
@@ -66,4 +71,5 @@ export {
     saveBoardEdit,
     createBoardId,
     clearBoardCache,
+    removeBoard 
 }
