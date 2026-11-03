@@ -16,7 +16,7 @@
       #b1c36b 100%);
 
 
-  --tool-size: clamp(1rem, 4.5dvh, 6rem);
+  --tool-size: clamp(1rem, 5.3dvh, 6rem);
 
   --work-size: calc(var(--tool-size) * 1.6);
   --rail-top: calc(var(--work-size) + 0.875rem);
