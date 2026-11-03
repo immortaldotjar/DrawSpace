@@ -49,7 +49,7 @@ boardRoute.put("/:id", protect, async (req, res) => {
         const board = await Board.findOneAndUpdate(
             { _id: req.params.id, user: req.user._id },
             update,
-            { new: true, upsert: true }
+            { returnDocument: "after", upsert: true }
         )
 
         res.json(board)
