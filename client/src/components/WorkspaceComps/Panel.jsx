@@ -14,16 +14,16 @@ const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onRen
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -12 }}
                     transition={{ duration: 0.15 }}
-                    className="fixed top-15 left-xs surface panel shadow-panel z-20 w-48 flex flex-col gap-xs p-xs scroll"
+                    className="fixed top-(--rail-top) left-xs surface panel shadow-panel z-20 w-74 flex flex-col gap-xs p-sm scroll max-h-[calc(100dvh-var(--rail-top)-0.5rem)]"
                 >
                     <div className="row-sm justify-between px-xs">
-                        <p className="text-xs text-muted">Workspaces</p>
+                        <p className="text-xs text-blue-200">Your Workspace</p>
                         <button onClick={onCreate} className="btn-icon btn-icon-idle">
                             <PiPlus />
                         </button>
                     </div>
 
-                    <div className="flex flex-col gap-xs max-h-64 overflow-y-auto scroll">
+                    <div className="flex flex-col gap-xs flex-1 min-h-0 overflow-y-auto scroll">
                         {workspaces.length === 0 && (
                             <p className="text-xs text-muted px-xs py-sm">No boards yet</p>
                         )}
@@ -41,9 +41,9 @@ const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onRen
                     </div>
                     <div className="divider-x" />
 
-                    <div className="row-sm justify-between px-xs">
-                        <p className="text-xs text-muted truncate">{userName}</p>
-                        <button onClick={onSignout} className="text-xs text-neutral-100 hover:underline">
+                    <div className="row-sm justify-between px-xs mb-2">
+                        <p className="text-xs text-white truncate">{userName}</p>
+                        <button onClick={onSignout} className="text-xs text-neutral-100 hover:text-blue-200">
                             Sign out
                         </button>
                     </div>

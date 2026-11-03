@@ -1,6 +1,13 @@
 import { useState } from "react"
 import { PiPencilSimple, PiTrash } from "react-icons/pi"
 
+import { FaCheck as Yes } from "react-icons/fa6";
+
+import { MdCancel as No} from "react-icons/md";
+
+import { FaTrashAlt as Delete } from "react-icons/fa";
+import { MdModeEditOutline as Edit} from "react-icons/md";
+
 const BoardItem = ({ board, active, onSelect, onRename, onDelete }) => {
     const [mode, setMode] = useState("view")
     const [draft, setDraft] = useState(board.name)
@@ -29,7 +36,7 @@ const BoardItem = ({ board, active, onSelect, onRename, onDelete }) => {
                 onChange={(e) => setDraft(e.target.value)}
                 onBlur={saveEdit}
                 onKeyDown={(e) => e.key === "Enter" && saveEdit()}
-                className="input text-sm"
+                className="input w-68 text-sm"
             />
         )
     }
@@ -37,10 +44,10 @@ const BoardItem = ({ board, active, onSelect, onRename, onDelete }) => {
     if (mode === "confirm") {
         return (
             <div className="row-sm justify-between px-sm py-xs text-sm">
-                <span className="text-muted">Delete?</span>
+                <span className="text-muted">Are you sure you want to delete the board?</span>
                 <div className="row-sm">
-                    <button onClick={confirmDelete} className="text-red-400 hover:underline">Yes</button>
-                    <button onClick={() => setMode("view")} className="text-neutral-100 hover:underline">No</button>
+                    <button onClick={confirmDelete} className="text-green-400/50 cursor-pointer hover:text-green-400 "><Yes /></button>
+                    <button onClick={() => setMode("view")} className="text-red-400/50 cursor-pointer hover:text-red-400"><No/></button>
                 </div>
             </div>
         )
@@ -51,12 +58,12 @@ const BoardItem = ({ board, active, onSelect, onRename, onDelete }) => {
             <button onClick={() => onSelect(board.id)} className="flex-1 min-w-0 text-left text-sm text-neutral-100 px-sm py-xs truncate">
                 {board.name}
             </button>
-            <div className="row-sm pr-xs">
+            <div className=" pr-xs">
                 <button onClick={startEdit} className="p-xs text-white/50 hover:text-white transition">
-                    <PiPencilSimple />
+                    <Edit />
                 </button>
                 <button onClick={() => setMode("confirm")} className="p-xs text-white/50 hover:text-white transition">
-                    <PiTrash />
+                    <Delete />
                 </button>
             </div>
         </div>

@@ -6,11 +6,12 @@ import { TbRectangle as Rectangle } from "react-icons/tb";
 import { FaRegCircle as Circle } from "react-icons/fa"
 import { LuEraser as Eraser } from "react-icons/lu";
 
-import { BsDashLg as Line} from "react-icons/bs";
+import { BsDashLg as Line } from "react-icons/bs";
 import { useDraw } from "../../context/DrawContext.jsx";
 import ToolButton from "./ToolButton.jsx";
 
-import { RiResetLeftFill as Reset} from "react-icons/ri";
+import { TfiBrushAlt as Reset } from "react-icons/tfi";
+
 
 const tools = [
 
@@ -25,7 +26,7 @@ const tools = [
 
 const colors = ["#ffffff", "#e03131", "#2f9e34", "#1971c2", "#f08c00"];
 
-const Toolbar = ({ onClear }) => {
+const Toolbar = ({ onClear, offset = false }) => {
     const { tool, setTool, color, setColor, setSelectedIds } = useDraw();
 
 
@@ -39,25 +40,25 @@ const Toolbar = ({ onClear }) => {
         onClear()
     }
     return (
-        <div className="fixed top-15 left-xl -translate-x-1/2 surface panel row-sm flex-col shadow-panel z-10">
+        <div className={`fixed left-xs bottom-xs surface panel flex flex-col items-center justify-evenly gap-xs overflow-y-auto shadow-panel z-10 scroll ${offset ? "top-(--rail-top)" : "top-xs"}`}>
             {tools.map((t) => (
                 <ToolButton key={t.name} label={t.label} active={tool === t.name} onClick={() => handleToolSelect(t.name)} />
             ))}
 
-            <div className="divider-x" />
+            <div className="tool-divider" />
 
             {colors.map((c) => (
                 <button
                     key={c}
                     onClick={() => setColor(c)}
                     style={{ backgroundColor: c }}
-                    className={`w-5 h-5 rounded-full ${color === c ? "ring-1 ring-offset-1 ring-neutral-100" : ""}`}
+                    className={`tool-dot ${color === c ? "ring-1 ring-offset-1 ring-neutral-100" : ""}`}
                 />
             ))}
 
-            <div className="divider-x" />
+            <div className="tool-divider" />
 
-            <ToolButton label={<Reset/>} onClick={handleClear} />
+            <ToolButton label={<Reset />} onClick={handleClear} />
         </div>
     );
 };

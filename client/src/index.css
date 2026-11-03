@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 @font-face {
@@ -15,7 +14,19 @@
       #6b7340 0%,
       #8a9550 50%,
       #b1c36b 100%);
+
+
+  --tool-size: clamp(1rem, 4.5dvh, 6rem);
+
+  --work-size: calc(var(--tool-size) * 1.6);
+  --rail-top: calc(var(--work-size) + 0.875rem);
+
+
 }
+
+
+
+
 
 @layer utilities {
   .clip-hero {
@@ -54,11 +65,11 @@ body {
 
 @layer components {
 
-  
+
   .frame {
     @apply p-md md:p-sm;
   }
-  
+
   .surface {
     @apply rounded-xl;
   }
@@ -116,7 +127,7 @@ body {
   }
 
   .divider-x {
-    @apply w-8 h-px bg-neutral-100/10 my-[6px];
+    @apply h-px bg-white/10 my-xs;
   }
 
   .canvas-full {
@@ -144,13 +155,36 @@ body {
   }
 
 
-  .work-btn{
-    @apply w-12 h-12 rounded-[8px] flex items-center justify-center text-sm font-medium bg-[#232329] 
+  .work-btn {
+    @apply rounded-[8px] flex items-center justify-center shrink-0 bg-[#232329];
+    width: var(--work-size);
+    height: var(--work-size);
+    font-size: calc(var(--work-size) * 0.35);
   }
 
-  .scroll{
+  .scroll {
     @apply scrollbar-thumb-white scrollbar-thin
   }
 
-}
+  .tool-btn {
+    @apply rounded-[8px] flex items-center justify-center shrink-0 transition;
+    width: var(--tool-size);
+    height: var(--tool-size);
+    font-size: calc(var(--tool-size) * 0.45);
+  }
 
+  .tool-dot {
+    @apply rounded-full shrink-0;
+    width: calc(var(--tool-size) * 0.6);
+    height: calc(var(--tool-size) * 0.6);
+  }
+
+  .tool-divider {
+    @apply h-px bg-neutral-100/10 my-[6px] shrink-0;
+    width: var(--tool-size);
+  }
+
+
+
+
+}
