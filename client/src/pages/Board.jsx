@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { useNavigate } from "react-router"
 import toast from "react-hot-toast"
 import Toolbar from "../components/ToolComps/ToolBar"
 import Canvas from "../components/CanvasComps/Canvas"
@@ -10,13 +9,16 @@ import { useAuth } from "../context/AuthContext"
 import { useWorkspaces } from "../hooks/useWorkspace"
 import WorkspaceButton from "../components/WorkspaceComps/WorkspaceButton"
 import Panel from "../components/WorkspaceComps/Panel"
-
+import UserMenu from "../components/AuthComps/UserMenu"
+import AuthButtons from "../components/AuthComps/AuthButtons"
 
 const Board = () => {
   const { user, token, logout } = useAuth()
-  const navigate = useNavigate()
   const [panelOpen, setPanelOpen] = useState(false)
-  const { elements, setElements, workspaces, activeId, selectWorkspace, createWorkspace, renameWorkspace, deleteWorkspace, syncPending } = useWorkspaces(user, token)
+  const {
+    elements, setElements, workspaces, activeId,
+    selectWorkspace, createWorkspace, renameWorkspace, deleteWorkspace, syncPending,
+  } = useWorkspaces(user, token)
 
   const handleClear = () => setElements([])
 
@@ -39,15 +41,15 @@ const Board = () => {
       return
     }
 
+    setPanelOpen(false)
     logout()
-    navigate("/signin")
   }
 
   return (
     <DrawProvider>
       <ViewportProvider>
         <div className="relative w-screen h-screen overflow-hidden">
-          {user && (
+          {user ? (
             <>
               <WorkspaceButton onClick={() => setPanelOpen((prev) => !prev)} />
               <Panel
@@ -57,19 +59,16 @@ const Board = () => {
                 userName={user.name}
                 onSelect={handleSelect}
                 onCreate={handleCreate}
-                
-                onSignout={handleSignout}
-
-
                 onRename={renameWorkspace}
                 onDelete={deleteWorkspace}
+                onSignout={handleSignout}
               />
+              <UserMenu user={user} />
             </>
+          ) : (
+            <AuthButtons />
           )}
-
-
           {!panelOpen && <Toolbar onClear={handleClear} offset={!!user} />}
-
           <Canvas elements={elements} setElements={setElements} />
           <ZoomControl />
         </div>
