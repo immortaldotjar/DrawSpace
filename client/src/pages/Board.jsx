@@ -10,7 +10,7 @@ import { useAuth } from "../context/AuthContext"
 import { useWorkspaces } from "../hooks/useWorkspace"
 import WorkspaceButton from "../components/WorkspaceComps/WorkspaceButton"
 import Panel from "../components/WorkspaceComps/Panel"
-import SyncStatus from "../components/WorkspaceComps/SyncStatus"
+
 
 const Board = () => {
   const { user, token, logout } = useAuth()
@@ -64,10 +64,12 @@ const Board = () => {
                 onRename={renameWorkspace}
                 onDelete={deleteWorkspace}
               />
-              <SyncStatus />
             </>
           )}
-          {!panelOpen && <Toolbar onClear={handleClear} />}
+
+
+          {!panelOpen && <Toolbar onClear={handleClear} offset={!!user} />}
+
           <Canvas elements={elements} setElements={setElements} />
           <ZoomControl />
         </div>
