@@ -113,6 +113,13 @@ const useWorkspaces = (user, token) => {
         loadBoards()
     }, [user, token])
 
+    useEffect(() => {
+        if (user) return
+        setWorkspaces([])
+        setActiveId(null)
+        setElements(readLocalBoard())
+    }, [user])
+
     const switchTo = (id, nextElements) => {
         const previousId = activeIdRef.current
         persist(previousId, elementsRef.current)

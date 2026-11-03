@@ -46,6 +46,8 @@
   --color-cream: #f7f3d6;
   --color-mint: #a9d6a3;
 
+  --color-dark : #232329;
+
   --spacing-xs: 0.5rem;
   --spacing-sm: 0.75rem;
   --spacing-md: 1rem;
@@ -79,7 +81,7 @@ body {
   }
 
   .panel {
-    @apply rounded-[8px] p-xs bg-[#232329];
+    @apply rounded-[8px] p-xs bg-dark;
   }
 
   .pill {
@@ -156,7 +158,7 @@ body {
 
 
   .work-btn {
-    @apply rounded-[8px] flex items-center justify-center shrink-0 bg-[#232329];
+    @apply rounded-[8px] flex items-center justify-center shrink-0 bg-dark;
     width: var(--work-size);
     height: var(--work-size);
     font-size: calc(var(--work-size) * 0.35);
@@ -167,20 +169,20 @@ body {
   }
 
   .tool-btn {
-    @apply rounded-[8px] flex items-center justify-center shrink-0 transition;
+    @apply rounded-sm flex items-center justify-center shrink-0 transition;
     width: var(--tool-size);
     height: var(--tool-size);
     font-size: calc(var(--tool-size) * 0.45);
   }
 
   .tool-dot {
-    @apply rounded-full shrink-0;
+    @apply rounded-sm shrink-0;
     width: calc(var(--tool-size) * 0.6);
     height: calc(var(--tool-size) * 0.6);
   }
 
   .tool-divider {
-    @apply h-px bg-neutral-100/10 my-[6px] shrink-0;
+    @apply h-px bg-neutral-100/10 my-1.5 shrink-0;
     width: var(--tool-size);
   }
 
