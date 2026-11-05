@@ -14,13 +14,15 @@ const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onRen
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -12 }}
                     transition={{ duration: 0.15 }}
-                    className="fixed top-(--rail-top) left-xs surface panel shadow-panel z-20 w-74 flex flex-col gap-xs p-sm scroll max-h-[calc(100dvh-var(--rail-top)-0.5rem)]"
+                    className="fixed top-(--rail-top) left-xs surface panel borderPanel z-20 w-74 flex flex-col gap-xs p-sm scroll max-h-[calc(100dvh-var(--rail-top)-0.5rem)]"
                 >
                     <div className="row-sm justify-between px-xs">
                         <p className="text-xs text-blue-200">Your Workspace</p>
+                        
                         <button onClick={onCreate} className="btn-icon btn-icon-idle">
                             <PiPlus />
                         </button>
+
                     </div>
 
                     <div className="flex flex-col gap-xs flex-1 min-h-0 overflow-y-auto scroll">

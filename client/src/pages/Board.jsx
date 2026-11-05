@@ -14,10 +14,13 @@ import AuthButtons from "../components/AuthComps/AuthButtons"
 
 const Board = () => {
   const { user, token, logout } = useAuth()
+
   const [panelOpen, setPanelOpen] = useState(false)
+
   const {
     elements, setElements, workspaces, activeId,
     selectWorkspace, createWorkspace, renameWorkspace, deleteWorkspace, syncPending,
+
   } = useWorkspaces(user, token)
 
   const handleClear = () => setElements([])
@@ -49,9 +52,12 @@ const Board = () => {
     <DrawProvider>
       <ViewportProvider>
         <div className="relative w-screen h-screen overflow-hidden">
+
           {user ? (
             <>
-              <WorkspaceButton onClick={() => setPanelOpen((prev) => !prev)} />
+              <WorkspaceButton onClick={() => setPanelOpen((panelOpen) => !panelOpen)} />
+
+
               <Panel
                 open={panelOpen}
                 workspaces={workspaces}
@@ -63,13 +69,18 @@ const Board = () => {
                 onDelete={deleteWorkspace}
                 onSignout={handleSignout}
               />
-              <UserMenu user={user} />
+
+              <UserMenu user={user} onSignout={handleSignout}/>
             </>
           ) : (
+
             <AuthButtons />
           )}
+
           {!panelOpen && <Toolbar onClear={handleClear} offset={!!user} />}
+
           <Canvas elements={elements} setElements={setElements} />
+
           <ZoomControl />
         </div>
       </ViewportProvider>

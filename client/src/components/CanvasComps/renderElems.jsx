@@ -47,8 +47,10 @@ const renderElem = (rc, elements) => {
         const config = {
             seed: ele.id,
             stroke: ele.color,
-            roughness: 0.5,
-            strokeWidth: 2,
+            roughness: 1.2, //rough value
+            strokeWidth: 2, // width of line
+
+            bowing : 2,
 
         }
 

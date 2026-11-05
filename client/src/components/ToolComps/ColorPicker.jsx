@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 import { HexColorPicker } from "react-colorful"
 
-import { IoColorFilterSharp as Color } from "react-icons/io5";
+import { IoMdColorPalette as Color } from "react-icons/io";
+
 
 const ColorPicker = ({ color, onChange, active }) => {
     const [pos, setPos] = useState(null)
@@ -39,16 +40,16 @@ const ColorPicker = ({ color, onChange, active }) => {
                 ref={buttonRef}
                 title="Pick a color"
                 onClick={toggle}
-                className={`tool-dot  flex justify-center items-center ${active ? "ring-1 ring-offset-1 ring-sky-900" : ""}`}
+                className={`tool-dot flex justify-center items-center ${active ? "ringBtn" : ""}`}
             >
-                <Color color={color} scale={10}/>
+                <Color color={color} />
             </button>
 
             {pos && (
                 <div
                     ref={popupRef}
                     style={{ left: pos.x + 20, top: `min(${pos.y}px, calc(100dvh - 16rem))` }}
-                    className="fixed ml-xs surface panel shadow-panel z-30"
+                    className="fixed ml-xs surface panel borderPanel z-30"
                 >
                     <HexColorPicker color={color} onChange={onChange} />
                 </div>

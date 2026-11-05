@@ -40,7 +40,7 @@ const Toolbar = ({ onClear, offset = false }) => {
 
 
     return (
-        <div className={`fixed left-xs bottom-xs surface panel flex flex-col items-center justify-evenly gap-xs overflow-y-auto shadow-panel z-10 scroll  ${offset ? "top-(--rail-top)" : "top-xs"}`}>
+        <div className={`fixed left-xs bottom-xs surface panel flex flex-col items-center justify-evenly gap-xs overflow-y-auto borderPanel z-10 scroll  ${offset ? "top-(--rail-top)" : "top-xs"}`}>
             {tools.map((t) => (
                 <ToolButton key={t.name} label={t.label} title={t.title} active={tool === t.name} onClick={() => handleToolSelect(t.name)} />
             ))}
@@ -53,7 +53,7 @@ const Toolbar = ({ onClear, offset = false }) => {
                     key={c}
                     onClick={() => setColor(c)}
                     style={{ backgroundColor: c }}
-                    className={`tool-dot ${color === c ? "ring-1 ring-offset-1 ring-sky-900" : ""}`}
+                    className={`tool-dot ${color === c ? "ringBtn" : ""}  `}
                 />
             ))}
 

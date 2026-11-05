@@ -2,7 +2,9 @@ import React from 'react'
 
 const measureCtx = document.createElement("canvas").getContext("2d")
 
-const TEXT_FONT = "monospace"
+import handrawn from "../../assets/Handrawn.ttf"
+
+const TEXT_FONT = "Handrawn"  
 const TEXT_SIZE = 20
 const TEXT_LINE_HEIGHT = 1.25
 

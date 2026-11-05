@@ -19,7 +19,8 @@ const App = () => {
           isFirstVisit ? (
             <Home onEnter={markVisited} />
           ) : (
-            <Navigate to="/board" replace />
+            // <Navigate to="/board" replace />
+            <Home onEnter={markVisited} />
           )
         }
       />

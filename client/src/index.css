@@ -18,7 +18,7 @@
 
   --tool-size: clamp(1rem, 5.3dvh, 6rem);
 
-  --work-size: calc(var(--tool-size) * 1.6);
+  --work-size: calc(var(--tool-size) * 1.45);
   --rail-top: calc(var(--work-size) + 0.875rem);
 
 
@@ -69,7 +69,7 @@ body {
 
 
   .frame {
-    @apply p-md md:p-sm;
+    @apply p-sm md:p-sm space-y-sm md:space-y-lg;
   }
 
   .surface {
@@ -124,8 +124,8 @@ body {
     @apply bg-transparent text-neutral-100 hover:bg-white/10;
   }
 
-  .shadow-panel {
-    @apply shadow-[0px_0px_1px_grey]
+  .borderPanel {
+    @apply border border-white/5
   }
 
   .divider-x {
@@ -176,7 +176,7 @@ body {
   }
 
   .tool-dot {
-    @apply rounded-sm shrink-0;
+    @apply rounded-sm;
     width: calc(var(--tool-size) * 0.6);
     height: calc(var(--tool-size) * 0.6);
   }
@@ -186,6 +186,9 @@ body {
     width: var(--tool-size);
   }
 
+  .ringBtn{
+    @apply ring-2 ring-offset-2 ring-offset-dark ring-white
+  }
 
 
 
