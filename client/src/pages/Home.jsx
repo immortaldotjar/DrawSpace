@@ -2,6 +2,8 @@ import NavBar from '../components/NavBar';
 import Hero from '../components/HomeComps/Hero';
 import { useNavigate } from 'react-router';
 
+
+
 const Home = ({ onEnter }) => {
   const navigate = useNavigate();
 
@@ -9,6 +11,7 @@ const Home = ({ onEnter }) => {
     onEnter();
     navigate("/board");
   };
+
 
   return (
     <div className="min-h-screen bg-dark frame">

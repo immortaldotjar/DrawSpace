@@ -1,8 +1,19 @@
 import React from "react";
+import AuthButtons from "./AuthComps/AuthButtons";
+
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router";
+
+import Button from "./Button";
 
 const links = ["Home", "Board", "About", "Contact"];
 
 const Navbar = ({ onStart }) => {
+
+  const { user } = useAuth()
+
+  const nav = useNavigate()
+
   return (
     <nav className="row-sm justify-between h-10">
 
@@ -20,6 +31,25 @@ const Navbar = ({ onStart }) => {
               {link}
             </li>
           ))}
+
+
+
+        </ul>
+        <ul className="flex font-hand ">
+          {
+
+            !user && (
+              <>
+                <li className="font-bold">
+                  <Button className="text-black cursor-pointer" onClick={() => nav("/signip")}>Sign in</Button>
+                </li>
+                <li className="font-bold">
+                  <Button className="text-black cursor-pointer" onClick={() => nav("/signup")}>Sign up</Button>
+                </li>
+              </>
+            )
+
+          }
         </ul>
       </div>
 
