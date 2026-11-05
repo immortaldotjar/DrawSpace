@@ -26,8 +26,10 @@ const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onRen
                     </div>
 
                     <div className="flex flex-col gap-xs flex-1 min-h-0 overflow-y-auto scroll">
+
                         {workspaces.length === 0 && (
                             <p className="text-xs text-muted px-xs py-sm">No boards yet</p>
+
                         )}
 
                         {workspaces.map((ws) => (
@@ -41,13 +43,18 @@ const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onRen
                             />
                         ))}
                     </div>
+
+
                     <div className="divider-x" />
 
                     <div className="row-sm justify-between px-xs mb-2">
+
                         <p className="text-xs text-white truncate">{userName}</p>
+
                         <button onClick={onSignout} className="text-xs text-neutral-100 hover:text-blue-200">
                             Sign out
                         </button>
+
                     </div>
                 </motion.div>
             )}

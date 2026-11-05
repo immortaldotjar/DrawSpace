@@ -13,7 +13,9 @@ const UserMenu = ({ user, onSignout }) => {
         }
 
         window.addEventListener("mousedown", handleOutside)
+        
         return () => window.removeEventListener("mousedown", handleOutside)
+
     }, [])
 
     return (
