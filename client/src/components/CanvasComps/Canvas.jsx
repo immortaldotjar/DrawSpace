@@ -14,27 +14,36 @@ import TextLayer from "./TextLayer"
 const Canvas = ({ elements, setElements }) => {
     const canvasRef = useRef(null)
     const lastPointRef = useRef({ x: 0, y: 0 })
+
+
     const { tool, color, selectedIds, setSelectedIds } = useDraw()
     const { viewport, setViewport } = useViewport()
+
 
     const { startDrawing, continueDrawing, stopDrawing, selectionBox } = useCanvasDrawing(elements, setElements)
 
     const [spacePressed, setSpacePressed] = useState(false)
     const [isPanning, setIsPanning] = useState(false)
+
+
     const [editing, setEditing] = useState(null)
 
     useEffect(() => {
         const canvas = canvasRef.current
+
         canvas.width = window.innerWidth
         canvas.height = window.innerHeight
 
         const ctx = canvas.getContext("2d")
+
+
         ctx.clearRect(0, 0, canvas.width, canvas.height)
         ctx.save()
         ctx.translate(viewport.x, viewport.y)
         ctx.scale(viewport.scale, viewport.scale)
 
         const rc = rough.canvas(canvas)
+
         renderElem(rc, elements)
 
         selectedIds.forEach((id) => {
@@ -46,9 +55,12 @@ const Canvas = ({ elements, setElements }) => {
             const box = {
                 minX: Math.min(selectionBox.x1, selectionBox.x2),
                 minY: Math.min(selectionBox.y1, selectionBox.y2),
+
                 maxX: Math.max(selectionBox.x1, selectionBox.x2),
                 maxY: Math.max(selectionBox.y1, selectionBox.y2),
             }
+
+
             renderMarquee(ctx, box, viewport.scale)
         }
 
@@ -57,9 +69,12 @@ const Canvas = ({ elements, setElements }) => {
 
     useEffect(() => {
         const handleKeyDown = (e) => {
+
+
             if (e.target.tagName === "TEXTAREA") return
             if (e.code === "Space") setSpacePressed(true)
             if ((e.key === "Delete" || e.key === "Backspace") && selectedIds.length) {
+
                 setElements((prev) => prev.filter((ele) => !selectedIds.includes(ele.id)))
                 setSelectedIds([])
             }
@@ -88,8 +103,11 @@ const Canvas = ({ elements, setElements }) => {
                 const factor = 1 - e.deltaY * 0.001
                 setViewport((prev) => {
                     const newScale = Math.min(4, Math.max(0.2, prev.scale * factor))
+
+
                     const worldX = (e.offsetX - prev.x) / prev.scale
                     const worldY = (e.offsetY - prev.y) / prev.scale
+                    
                     return { scale: newScale, x: e.offsetX - worldX * newScale, y: e.offsetY - worldY * newScale }
                 })
             } else {
@@ -102,6 +120,8 @@ const Canvas = ({ elements, setElements }) => {
     }, [setViewport])
 
     useEffect(() => {
+
+
         const handleWindowMouseMove = (e) => {
             const canvas = canvasRef.current
             const rect = canvas.getBoundingClientRect()
@@ -109,6 +129,8 @@ const Canvas = ({ elements, setElements }) => {
             const offsetY = e.clientY - rect.top
 
             if (isPanning) {
+
+
                 const dx = e.clientX - lastPointRef.current.x
                 const dy = e.clientY - lastPointRef.current.y
                 lastPointRef.current = { x: e.clientX, y: e.clientY }
@@ -180,7 +202,9 @@ const Canvas = ({ elements, setElements }) => {
         const isEmpty = val.trim() === ""
 
         if (editing.id && isEmpty) {
+
             setElements((prev) => prev.filter((ele) => ele.id !== editing.id))
+
         } else if (editing.id) {
             setElements((prev) => prev.map((ele) => (ele.id === editing.id ? { ...ele, text: val } : ele)))
         } else if (!isEmpty) {

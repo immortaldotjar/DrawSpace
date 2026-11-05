@@ -11,7 +11,7 @@ const Home = ({ onEnter }) => {
   };
 
   return (
-    <div className="min-h-screen bg-brand frame">
+    <div className="min-h-screen bg-dark frame">
       <div className=" surface frame">
         <NavBar onStart={handleStart} />
         <Hero onStart={handleStart} />

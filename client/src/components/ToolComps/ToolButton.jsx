@@ -27,7 +27,7 @@ const ToolButton = ({ label, title, active, onClick }) => {
             {title && tip && (
                 <span
                     style={{ left: tip.x, top: tip.y }}
-                    className="fixed ml-4 -translate-y-1/2 px-sm py-1 rounded-sm bg-dark/20 text-xs text-white whitespace-nowrap shadow-panel pointer-events-none z-30"
+                    className="fixed ml-4 -translate-y-1/2 px-sm py-1 rounded-sm bg-dark/20 text-xs text-white whitespace-nowrap borderPanel pointer-events-none z-30"
                 >
                     {title}
                 </span>
