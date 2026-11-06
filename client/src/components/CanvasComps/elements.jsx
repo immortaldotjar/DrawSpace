@@ -1,10 +1,10 @@
-import { TEXT_SIZE } from "./text";
+import { pickStyle } from "./styleOptions";
 
-const createElement = (id, type, x1, y1, x2, y2, color) => {
+const createElement = (id, type, x1, y1, x2, y2, style) => {
   if (type === "pencil") {
-    return { id, type, points: [{ x: x1, y: y1 }], color };
+    return { id, type, points: [{ x: x1, y: y1 }], ...pickStyle(type, style) };
   }
-  return { id, type, x1, y1, x2, y2, color };
+  return { id, type, x1, y1, x2, y2, ...pickStyle(type, style) };
 }
 
 const moveElement = (ele, newMinX, newMinY) => {
@@ -16,7 +16,6 @@ const moveElement = (ele, newMinX, newMinY) => {
       y: newMinY
     }
   }
-
 
   if (ele.type === "pencil") {
     const xs = ele.points.map((p) => p.x);
@@ -38,18 +37,14 @@ const moveElement = (ele, newMinX, newMinY) => {
   return { ...ele, x1: ele.x1 + offsetX, y1: ele.y1 + offsetY, x2: ele.x2 + offsetX, y2: ele.y2 + offsetY };
 }
 
-const createTextElement = (id, x, y, text, color) => {
-  return {
-    type: "text", fontSize: TEXT_SIZE,
-    x, y, text, id, color
-  }
+const createTextElement = (id, x, y, text, style) => {
+  return { id, type: "text", x, y, text, ...pickStyle("text", style) }
 }
 
 const isElementEmpty = (ele) => {
   if (ele.type === "pencil") return ele.points.length < 2
-  
-  if (ele.type === "text") return ele.text.trim() === ""
 
+  if (ele.type === "text") return ele.text.trim() === ""
 
   return ele.x1 === ele.x2 && ele.y1 === ele.y2
 }

@@ -25,8 +25,8 @@ const TextEditor = ({ left, top, initialText, fontSize, color, scale, onCommit }
     }, [])
 
     useEffect(() => {
-        resize()
-    }, [scale])
+    resize()
+}, [scale, fontSize])
 
     const finish = () => {
         if(doneRef.current) return

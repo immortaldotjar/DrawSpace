@@ -14,6 +14,8 @@ import { TfiBrushAlt as Reset } from "react-icons/tfi";
 
 import ColorPicker from "./ColorPicker.jsx"
 
+import { COLORS as colors } from "../CanvasComps/styleOptions.jsx";
+
 const tools = [
     { name: "selection", title: "Selection", label: <Select /> },
     { name: "pencil", title: "Pencil", label: <Pencil /> },
@@ -23,7 +25,7 @@ const tools = [
     { name: "eraser", title: "Eraser", label: <Eraser /> },
 ]
 
-const colors = ["#ffffff", "#e03131", "#2f9e34", "#1971c2", "#f08c00"];
+
 
 const Toolbar = ({ onClear, offset = false }) => {
     const { tool, setTool, color, setColor, setSelectedIds } = useDraw();
