@@ -4,7 +4,7 @@ import { boxIntersect, findElementAtPoint, getBoundingBox } from "../components/
 import { useDraw } from "../context/DrawContext"
 
 const useCanvasDrawing = (elements, setElements) => {
-    const { tool, color, selectedIds, setSelectedIds } = useDraw()
+    const { tool, style, selectedIds, setSelectedIds } = useDraw()
 
     const [drawing, setDrawing] = useState(false)
     const [selectionBox, setSelectionBox] = useState(null)
@@ -53,7 +53,7 @@ const useCanvasDrawing = (elements, setElements) => {
 
         const id = Date.now()
         currentIdRef.current = id
-        const element = createElement(id, tool, offsetX, offsetY, offsetX, offsetY, color)
+        const element = createElement(id, tool, offsetX, offsetY, offsetX, offsetY, style)
         setElements([...elements, element])
     }
 
@@ -87,13 +87,19 @@ const useCanvasDrawing = (elements, setElements) => {
             prev.map((ele) => {
                 if (ele.id !== currentIdRef.current) return ele
                 if (tool === "pencil") return { ...ele, points: [...ele.points, { x: offsetX, y: offsetY }] }
-                return createElement(ele.id, tool, ele.x1, ele.y1, offsetX, offsetY, ele.color)
+                return { ...ele, x2: offsetX, y2: offsetY }
             })
         )
     }
 
     const stopDrawing = () => {
         setDrawing(false)
+
+        const drawnId = currentIdRef.current
+        const drawn = elements.find((ele) => ele.id === drawnId)
+
+        if (drawn && !isElementEmpty(drawn)) setSelectedIds([drawnId])
+
 
         currentIdRef.current = null
         dragOffsetRef.current = {}

@@ -46,7 +46,7 @@
   --color-cream: #f7f3d6;
   --color-mint: #a9d6a3;
 
-  --color-dark : #232329;
+  --color-dark: #232329;
 
   --spacing-xs: 0.5rem;
   --spacing-sm: 0.75rem;
@@ -186,8 +186,19 @@ body {
     width: var(--tool-size);
   }
 
-  .ringBtn{
+  .ringBtn {
     @apply ring-2 ring-offset-2 ring-offset-dark ring-white
+  }
+
+  .style-btn {
+    @apply rounded-sm flex items-center justify-center text-xs transition border border-white/10 bg-black/10;
+    height: calc(var(--tool-size) * 1);
+
+    width: calc(var(--tool-size) * 1);
+  }
+
+  .style-label {
+    @apply text-xs text-neutral-500 mb-1;
   }
 
 
