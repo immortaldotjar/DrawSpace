@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "motion/react"
 
 import { FiUser as User } from "react-icons/fi";
 
-const UserMenu = ({ user, onSignout }) => {
+const UserMenu = ({ user, onSignout, className = "fixed top-1.5 right-xs z-20" }) => {
     const [open, setOpen] = useState(false)
     const ref = useRef(null)
 
@@ -13,16 +13,16 @@ const UserMenu = ({ user, onSignout }) => {
         }
 
         window.addEventListener("mousedown", handleOutside)
-        
+
         return () => window.removeEventListener("mousedown", handleOutside)
 
     }, [])
 
     return (
-        <div ref={ref} className="fixed top-1.5 right-xs z-20">
+        <div ref={ref} className={className}>
             <button
                 onClick={() => setOpen((open) => !open)}
-                className=" rounded-sm text-white font-normal borderPanel hover:bg-white/10 bg-dark  flex justify-center items-center gap-4 px-3 py-1 "
+                className="h-full rounded-sm text-white font-normal borderPanel hover:bg-white/10 bg-dark flex justify-center items-center gap-4 px-3 py-1"
             >
 
                 <User className="ringBtn ring-white/10 rounded-xs " />
@@ -46,9 +46,11 @@ const UserMenu = ({ user, onSignout }) => {
                         <p className="text-sm text-neutral-100 truncate px-xs">{user.name?.toUpperCase()[0] + user.name?.slice(1)?.toLowerCase()}</p>
                         <p className="text-xs text-muted truncate px-xs">{user.email}</p>
 
-                        <button onClick={onSignout} className="text-xs text-neutral-100 hover:text-blue-200 text-end px-xs">
-                            Sign out
-                        </button>
+                        {onSignout && (
+                            <button onClick={onSignout} className="text-xs text-neutral-100 hover:text-blue-200 text-end px-xs">
+                                Sign out
+                            </button>
+                        )}
 
                     </motion.div>
                 )}
