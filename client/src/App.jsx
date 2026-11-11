@@ -19,12 +19,12 @@ const App = () => {
           isFirstVisit ? (
             <Home onEnter={markVisited} />
           ) : (
-            // <Navigate to="/board" replace />
+            // <Navigate to="/blackboard" replace />
             <Home onEnter={markVisited} />
           )
         }
       />
-      <Route path="/board" element={<Board />} />
+      <Route path="/blackboard" element={<Board />} />
 
       <Route element={<AuthLayout />}>
         <Route path="/signin" element={<Signin />} />

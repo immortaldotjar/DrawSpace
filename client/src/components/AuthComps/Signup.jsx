@@ -27,7 +27,7 @@ const Signup = () => {
 
     try {
       await signup(name, email, password)
-      navigate("/board")
+      navigate("/blackboard")
     } catch (err) {
       const status = err.response?.status
       if (status === 400 || status === 429) {

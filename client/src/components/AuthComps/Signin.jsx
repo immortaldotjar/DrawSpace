@@ -22,7 +22,7 @@ const Signin = () => {
 
     try {
       await signin(email, password)
-      navigate("/board")
+      navigate("/blackboard")
     } catch (err) {
       const status = err.response?.status
       if (status === 400 || status === 401 || status === 429) {

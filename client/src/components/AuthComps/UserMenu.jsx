@@ -3,12 +3,14 @@ import { motion, AnimatePresence } from "motion/react"
 
 import { FiUser as User } from "react-icons/fi";
 
-const UserMenu = ({ user, onSignout, className = "fixed top-1.5 right-xs z-20" }) => {
+const UserMenu = ({ user, onSignout, className = "fixed top-1.5 right-xs z-20" ,bg }) => {
     const [open, setOpen] = useState(false)
     const ref = useRef(null)
 
     useEffect(() => {
         const handleOutside = (e) => {
+
+
             if (!ref.current?.contains(e.target)) setOpen(false)
         }
 
@@ -22,7 +24,7 @@ const UserMenu = ({ user, onSignout, className = "fixed top-1.5 right-xs z-20" }
         <div ref={ref} className={className}>
             <button
                 onClick={() => setOpen((open) => !open)}
-                className="h-full rounded-sm text-white font-normal borderPanel hover:bg-white/10 bg-dark flex justify-center items-center gap-4 px-3 py-1"
+                className={`h-full  text-white font-normal borderPanel hover:bg-white/10 ${bg} flex justify-center items-center gap-4 px-3 py-1`}
             >
 
                 <User className="ringBtn ring-white/10 rounded-xs " />

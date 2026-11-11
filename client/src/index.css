@@ -25,7 +25,9 @@
 }
 
 
-
+html{
+  scroll-behavior: smooth;
+}
 
 
 @layer utilities {
@@ -46,6 +48,14 @@
   --color-cream: #f7f3d6;
   --color-mint: #a9d6a3;
 
+  --color-note-pink: #ffd9e2;
+  --color-note-yellow: #fff3b0;
+  --color-note-mint: #cdeedb;
+  --color-note-blue: #d2e4fb;
+  --color-note-lilac: #e2d8fa;
+  --color-note-peach: #ffd9bf;
+  --color-tape: #dbe7f5;
+
   --color-dark: #232329;
 
   --spacing-xs: 0.5rem;
@@ -58,6 +68,9 @@
   --radius-md: 1rem;
   --radius-lg: 1.5rem;
   --radius-xl: 2rem;
+
+  --note-cut: 2.5rem;
+  --note-border: 3px;
 }
 
 body {
@@ -202,5 +215,17 @@ body {
   }
 
 
+
+  .note-tape {
+    @apply absolute -top-4 left-1/2 -translate-x-1/2 -rotate-2 z-10 px-lg py-1 bg-tape/70 border-3 border-black rounded-sm font-hand font-extrabold text-xl whitespace-nowrap;
+  }
+
+  .note-body {
+    @apply relative min-h-48 flex flex-col gap-sm p-lg pt-xl overflow-hidden border-2 border-black rounded-[8px] text-neutral-900 font-bold shadow-[0px_0px_10px_black]/50;
+  }
+
+  .note-fold {
+    @apply absolute bottom-0 right-0 w-10 h-10 bg-black/30 border-t-3 border-l-3 border-black rounded-tl-[10px] shadow-[0px_0px_80px_4px_black];
+  }
 
 }
