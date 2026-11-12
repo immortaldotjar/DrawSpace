@@ -20,7 +20,7 @@ const Navbar = ({ onStart }) => {
   const nav = useNavigate()
 
   return (
-    <nav className="row-sm justify-between h-10 sticky top-md z-30 bg-transparent ">
+    <nav className="row-sm justify-between h-10 sticky top-md z-30 bg-transparent">
 
       <div className="bg-neutral-900 pill h-full ring-white/10 ring" />
 
