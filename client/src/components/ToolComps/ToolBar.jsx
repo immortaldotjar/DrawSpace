@@ -55,7 +55,7 @@ const Toolbar = ({ onClear, offset = false }) => {
                     key={c}
                     onClick={() => setColor(c)}
                     style={{ backgroundColor: c }}
-                    className={`tool-dot ${color === c ? "ringBtn" : ""}  `}
+                    className={`tool-dot hover:ring-2 hover:ring-offset-2 hover:ring-offset-dark hover:ring-white/50 transition-all ${color === c ? "ringBtn" : ""}`}
                 />
             ))}
 
