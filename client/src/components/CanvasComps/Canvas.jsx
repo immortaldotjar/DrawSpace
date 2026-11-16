@@ -6,20 +6,27 @@ import { renderElem, renderSelection, renderMarquee } from "./renderElems"
 import { screenToWorld } from "./viewport"
 import { findElementAtPoint, getBoundingBox } from "./geometry"
 import { useCanvasDrawing } from "../../hooks/useCanvasDrawing"
-import { createTextElement } from "./elements"
+import { createTextElement , createId } from "./elements"
 import { pickStyle } from "./styleOptions"
 import TextEditor from "./TextEditor"
 import TextLayer from "./TextLayer"
+
+
+
+import EraserCursor from "./EraserCursor"
+import { isTyping } from "../ToolComps/keys"
+
+
 import StylePanel from "../ToolComps/StylePanel"
 
-const Canvas = ({ elements, setElements }) => {
+const Canvas = ({ elements, setElements, onGesture }) => {
     const canvasRef = useRef(null)
     const lastPointRef = useRef({ x: 0, y: 0 })
 
     const { tool, style, selectedIds, setSelectedIds, applyRef } = useDraw()
     const { viewport, setViewport } = useViewport()
 
-    const { startDrawing, continueDrawing, stopDrawing, selectionBox } = useCanvasDrawing(elements, setElements)
+    const { startDrawing, continueDrawing, stopDrawing, selectionBox } = useCanvasDrawing(elements, setElements, onGesture)
 
     const [spacePressed, setSpacePressed] = useState(false)
     const [isPanning, setIsPanning] = useState(false)
@@ -82,7 +89,7 @@ const Canvas = ({ elements, setElements }) => {
 
     useEffect(() => {
         const handleKeyDown = (e) => {
-            if (e.target.tagName === "TEXTAREA") return
+            if (isTyping(e)) return
             if (e.code === "Space") setSpacePressed(true)
             if ((e.key === "Delete" || e.key === "Backspace") && selectedIds.length) {
                 setElements((prev) => prev.filter((ele) => !selectedIds.includes(ele.id)))
@@ -214,7 +221,7 @@ const Canvas = ({ elements, setElements }) => {
                 prev.map((ele) => (ele.id === editing.id ? { ...ele, text: val, ...textStyle } : ele))
             )
         } else if (!isEmpty) {
-            setElements((prev) => [...prev, createTextElement(Date.now(), editing.x, editing.y, val, textStyle)])
+            setElements((prev) => [...prev, createTextElement(createId(), editing.x, editing.y, val, textStyle)])
         }
 
         setEditing(null)
@@ -224,7 +231,9 @@ const Canvas = ({ elements, setElements }) => {
         ? isPanning
             ? "cursor-grabbing"
             : "cursor-grab"
-        : ""
+        : tool === "eraser"
+            ? "cursor-none"
+            : ""
 
     return (
         <>
@@ -248,6 +257,8 @@ const Canvas = ({ elements, setElements }) => {
                 />
             )}
             <StylePanel elements={elements} editing={editing} />
+
+            <EraserCursor />
         </>
     )
 }

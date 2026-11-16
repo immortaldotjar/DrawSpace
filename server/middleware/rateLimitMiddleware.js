@@ -17,4 +17,13 @@ const signupLimiter = rateLimit({
     message: { message: "Too many accounts created from this device. Please try again later." },
 })
 
-export { signinLimiter, signupLimiter }
+
+const joinLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 30,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: { message: "Too many attempts. Please try again later." },
+})
+
+export { signinLimiter, signupLimiter, joinLimiter }

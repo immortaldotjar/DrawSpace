@@ -2,7 +2,7 @@ import { motion } from "motion/react"
 import { useDraw } from "../../context/DrawContext"
 import { COLORS, DEFAULT_STYLE, STYLE_KEYS, STYLE_OPTIONS } from "../CanvasComps/styleOptions"
 
-const DRAW_TOOLS = ["pencil", "line", "rectangle", "ellipse"]
+const DRAW_TOOLS = ["pencil", "line", "rectangle", "ellipse", "eraser"]
 
 const StylePanel = ({ elements, editing }) => {
     const { tool, style, selectedIds, applyStyle } = useDraw()

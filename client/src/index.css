@@ -18,6 +18,8 @@
 
   --tool-size: clamp(1rem, 5.3dvh, 6rem);
 
+  
+
   --work-size: calc(var(--tool-size) * 1.45);
   --rail-top: calc(var(--work-size) + 0.875rem);
 
@@ -73,6 +75,9 @@ html{
 
   --note-cut: 2.5rem;
   --note-border: 3px;
+
+
+  --text-key: 0.5rem;
 }
 
 body {
@@ -230,4 +235,8 @@ body {
     @apply absolute bottom-0 right-0 w-10 h-10 bg-black/30 border-t-3 border-l-3 border-black rounded-tl-[10px] shadow-[0px_0px_80px_4px_black];
   }
 
+
+  .tool-key {
+    @apply absolute bottom-0 right-0.5 text-key leading-none uppercase text-white/50 pointer-events-none;
+  }
 }

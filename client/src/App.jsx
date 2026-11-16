@@ -6,6 +6,8 @@ import Signin from "./components/AuthComps/Signin.jsx";
 import Signup from "./components/AuthComps/Signup.jsx";
 import { useVisit } from "./context/VisitContext.jsx";
 
+import JoinBoard from "./pages/JoinBoard.jsx";
+
 const App = () => {
   const { isFirstVisit, markVisited } = useVisit();
 
@@ -25,6 +27,8 @@ const App = () => {
         }
       />
       <Route path="/blackboard" element={<Board />} />
+
+      <Route path="/join/:code" element={<JoinBoard />} />
 
       <Route element={<AuthLayout />}>
         <Route path="/signin" element={<Signin />} />

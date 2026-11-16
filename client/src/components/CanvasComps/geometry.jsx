@@ -44,4 +44,69 @@ const boxIntersect = (a, b) => {
 }
 
 
-export { getBoundingBox, isPointInBox, findElementAtPoint,boxIntersect }
+const ELLIPSE_STEPS = 48
+
+const distToSegment = (px, py, ax, ay, bx, by) => {
+    const dx = bx - ax
+    const dy = by - ay
+    const lengthSq = dx * dx + dy * dy
+    const t = lengthSq === 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lengthSq))
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+}
+
+const distToPath = (x, y, path) =>
+    path.length === 1
+        ? Math.hypot(x - path[0].x, y - path[0].y)
+        : Math.min(...path.slice(1).map((p, i) => distToSegment(x, y, path[i].x, path[i].y, p.x, p.y)))
+
+const getOutline = (el) => {
+    const box = getBoundingBox(el)
+
+    if (el.type === "ellipse") {
+        const cx = (box.minX + box.maxX) / 2
+        const cy = (box.minY + box.maxY) / 2
+        const rx = (box.maxX - box.minX) / 2
+        const ry = (box.maxY - box.minY) / 2
+
+        return Array.from({ length: ELLIPSE_STEPS + 1 }, (_, i) => {
+            const angle = (i / ELLIPSE_STEPS) * Math.PI * 2
+            return { x: cx + rx * Math.cos(angle), y: cy + ry * Math.sin(angle) }
+        })
+    }
+
+    return [
+        { x: box.minX, y: box.minY },
+        { x: box.maxX, y: box.minY },
+        { x: box.maxX, y: box.maxY },
+        { x: box.minX, y: box.maxY },
+        { x: box.minX, y: box.minY },
+    ]
+}
+
+const isElementHit = (el, x, y, radius) => {
+    const reach = radius + (el.strokeWidth ?? 0) / 2
+
+    if (el.type === "pencil") return distToPath(x, y, el.points) <= reach
+
+    if (el.type === "line") return distToSegment(x, y, el.x1, el.y1, el.x2, el.y2) <= reach
+
+    const box = getBoundingBox(el)
+
+    if (el.type === "text") {
+        const dx = Math.max(box.minX - x, 0, x - box.maxX)
+        const dy = Math.max(box.minY - y, 0, y - box.maxY)
+        return Math.hypot(dx, dy) <= radius
+    }
+
+    const filled = el.fillStyle && el.fillStyle !== "none"
+    const inside = x >= box.minX && x <= box.maxX && y >= box.minY && y <= box.maxY
+
+    if (filled && inside) return true
+
+    return distToPath(x, y, getOutline(el)) <= reach
+}
+
+const findElementsInCircle = (elements, x, y, radius) =>
+    elements.filter((el) => isElementHit(el, x, y, radius)).map((el) => el.id)
+
+export { getBoundingBox, isPointInBox, findElementAtPoint, boxIntersect, distToSegment, isElementHit, findElementsInCircle }
