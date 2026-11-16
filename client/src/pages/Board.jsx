@@ -5,7 +5,7 @@ import Canvas from "../components/CanvasComps/Canvas"
 import { DrawProvider } from "../context/DrawContext"
 import ZoomControl from "../components/ToolComps/ZoomControl"
 import HistoryControl from "../components/ToolComps/HistoryControl"
-import LiveBadge from "../components/WorkspaceComps/LiveBadge"
+import Collaborators from "../components/WorkspaceComps/Collaborators"
 import { useHistory } from "../hooks/useHistory"
 import { useCollab } from "../hooks/useCollab"
 import { ViewportProvider } from "../context/ViewportContext"
@@ -23,7 +23,7 @@ const Board = () => {
 
   const {
     elements, setElements, workspaces, activeId,
-    selectWorkspace, createWorkspace, renameWorkspace, deleteWorkspace, dropWorkspace, shareWorkspace, stopSharing, markStopped, syncPending,
+    selectWorkspace, createWorkspace, renameWorkspace, deleteWorkspace, dropWorkspace, shareWorkspace, stopSharing, markStopped, kickMember, syncPending,
 
   } = useWorkspaces(user, token)
 
@@ -51,6 +51,11 @@ const Board = () => {
     markStopped(id)
   }, [workspaces, dropWorkspace, markStopped])
 
+  const handleKicked = useCallback((id) => {
+    toast("You were removed from this board")
+    dropWorkspace(id)
+  }, [dropWorkspace])
+
   const collab = useCollab({
     board: activeBoard,
     token,
@@ -60,6 +65,7 @@ const Board = () => {
     onRemote: history.absorb,
     onClosed: handleClosed,
     onEnded: handleEnded,
+    onKicked: handleKicked,
   })
 
   const handleShare = async (id) => {
@@ -132,7 +138,16 @@ const Board = () => {
 
           <Canvas elements={elements} setElements={setElements} onGesture={history.onGesture} />
 
-          {collab.status !== "off" && <LiveBadge status={collab.status} locked={collab.locked} />}
+          {collab.status !== "off" && (
+            <Collaborators
+              people={collab.people}
+              status={collab.status}
+              locked={collab.locked}
+              selfId={user?._id}
+              isOwner={activeBoard?.owner !== false}
+              onKick={(userId) => kickMember(activeId, userId)}
+            />
+          )}
 
           <div className="fixed bottom-sm right-sm row-sm z-10">
             <HistoryControl undo={history.undo} redo={history.redo} canUndo={history.canUndo} canRedo={history.canRedo} />

@@ -38,8 +38,8 @@ const scheduleSave = (boardId) => {
 }
 
 const loadRoom = async (boardId) => {
-    const board = await Board.findById(boardId).select("elements").lean()
-    const room = { elements: new Map(board.elements.map((el) => [el.id, el])), timer: null }
+    const board = await Board.findById(boardId).select("elements user").lean()
+    const room = { elements: new Map(board.elements.map((el) => [el.id, el])), owner: String(board.user), timer: null }
     rooms.set(boardId, room)
     return room
 }
@@ -52,6 +52,36 @@ const openRoom = (boardId) => {
     return loading.get(boardId)
 }
 
+const socketsIn = (boardId) =>
+    [...io.sockets.sockets.values()].filter((socket) => socket.data.boardId === boardId)
+
+const broadcastPresence = (boardId) => {
+    const room = rooms.get(boardId)
+    if (!room) return
+
+    const people = new Map()
+    socketsIn(boardId).forEach((socket) => people.set(String(socket.data.user._id), socket.data.user.name))
+
+    io.to(roomName(boardId)).emit("board:presence", {
+        owner: room.owner,
+        users: [...people].map(([id, name]) => ({ id, name })),
+    })
+}
+
+const kickUser = (boardId, userId) => {
+    const id = String(boardId)
+
+    socketsIn(id)
+        .filter((socket) => String(socket.data.user._id) === String(userId))
+        .forEach((socket) => {
+            socket.emit("board:kicked")
+            socket.leave(roomName(id))
+            socket.data.boardId = null
+        })
+
+    broadcastPresence(id)
+}
+
 const leaveRoom = async (socket) => {
     const boardId = socket.data.boardId
     if (!boardId) return
@@ -59,7 +89,10 @@ const leaveRoom = async (socket) => {
     socket.leave(roomName(boardId))
     socket.data.boardId = null
 
-    if (roomSize(boardId) > 0) return
+    if (roomSize(boardId) > 0) {
+        broadcastPresence(boardId)
+        return
+    }
 
     await saveRoom(boardId)
     if (roomSize(boardId) === 0) rooms.delete(boardId)
@@ -77,7 +110,6 @@ const closeRoom = (boardId) => {
     io.in(roomName(id)).socketsLeave(roomName(id))
     rooms.delete(id)
 }
-
 
 const endRoom = async (boardId) => {
     const id = String(boardId)
@@ -126,6 +158,7 @@ const registerBoardSocket = (server) => {
                 const room = await openRoom(boardId)
                 socket.join(roomName(boardId))
                 socket.data.boardId = boardId
+                broadcastPresence(boardId)
 
                 ack({ elements: [...room.elements.values()] })
             } catch {
@@ -159,4 +192,4 @@ const registerBoardSocket = (server) => {
     })
 }
 
-export { registerBoardSocket, isLive, closeRoom, endRoom }
+export { registerBoardSocket, isLive, closeRoom, endRoom, kickUser }
