@@ -1,10 +1,9 @@
 import { motion, AnimatePresence } from "motion/react"
 import { PiPlus } from "react-icons/pi"
 
-
 import BoardItem from "./BoardItem"
 
-const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onRename, onDelete, onSignout }) => {
+const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onRename, onDelete, onShare, onStop, onSignout }) => {
 
     return (
         <AnimatePresence>
@@ -18,7 +17,7 @@ const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onRen
                 >
                     <div className="row-sm justify-between px-xs">
                         <p className="text-xs text-blue-200">Your Workspace</p>
-                        
+
                         <button onClick={onCreate} className="btn-icon btn-icon-idle">
                             <PiPlus />
                         </button>
@@ -29,7 +28,6 @@ const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onRen
 
                         {workspaces.length === 0 && (
                             <p className="text-xs text-muted px-xs py-sm">No boards yet</p>
-
                         )}
 
                         {workspaces.map((ws) => (
@@ -40,10 +38,11 @@ const Panel = ({ open, workspaces, activeId, userName, onSelect, onCreate, onRen
                                 onSelect={onSelect}
                                 onRename={onRename}
                                 onDelete={onDelete}
+                                onShare={onShare}
+                                onStop={onStop}
                             />
                         ))}
                     </div>
-
 
                     <div className="divider-x" />
 

@@ -1,6 +1,10 @@
 const BOARDS_KEY = "drawspace_boards"
 const PENDING_KEY = "drawspace_pending"
+
 const PENDING_EVENT = "drawspace-pending"
+
+const ACTIVE_KEY = "drawspace_boards_active"
+const JOIN_KEY = "drawspace_join"
 
 const boardKey = (id) => `drawspace_board_${id}`
 
@@ -71,5 +75,11 @@ export {
     saveBoardEdit,
     createBoardId,
     clearBoardCache,
-    removeBoard 
+    removeBoard ,
+
+    JOIN_KEY,
+    ACTIVE_KEY,
+    boardKey,
+    BOARDS_KEY,
+    PENDING_KEY,
 }

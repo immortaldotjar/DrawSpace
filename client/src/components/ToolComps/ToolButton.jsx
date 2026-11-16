@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-const ToolButton = ({ label, title, active, onClick }) => {
+const ToolButton = ({ label, title, active, onClick, shortcut, disabled }) => {
     const [tip, setTip] = useState(null)
 
     const showTip = (e) => {
@@ -17,11 +17,13 @@ const ToolButton = ({ label, title, active, onClick }) => {
         <>
             <button
                 onClick={handleClick}
+                disabled={disabled}
                 onMouseEnter={showTip}
                 onMouseLeave={() => setTip(null)}
-                className={`tool-btn ${active ? "btn-icon-active" : "btn-icon-idle"}`}
+                className={`tool-btn relative disabled:opacity-30 disabled:pointer-events-none ${active ? "btn-icon-active" : "btn-icon-idle"}`}
             >
                 {label}
+                {shortcut && <span className="tool-key">{shortcut}</span>}
             </button>
 
             {title && tip && (

@@ -1,10 +1,12 @@
 import { useRef, useState } from "react"
-import { createElement, moveElement, isElementEmpty } from "../components/CanvasComps/elements"
-import { boxIntersect, findElementAtPoint, getBoundingBox } from "../components/CanvasComps/geometry"
+import { createId, createElement, moveElement, isElementEmpty } from "../components/CanvasComps/elements"
+import { boxIntersect, findElementAtPoint, findElementsInCircle, getBoundingBox } from "../components/CanvasComps/geometry"
 import { useDraw } from "../context/DrawContext"
+import { useViewport } from "../context/ViewportContext"
 
-const useCanvasDrawing = (elements, setElements) => {
+const useCanvasDrawing = (elements, setElements, onGesture) => {
     const { tool, style, selectedIds, setSelectedIds } = useDraw()
+    const { viewport } = useViewport()
 
     const [drawing, setDrawing] = useState(false)
     const [selectionBox, setSelectionBox] = useState(null)
@@ -12,13 +14,32 @@ const useCanvasDrawing = (elements, setElements) => {
     const currentIdRef = useRef(null)
     const dragOffsetRef = useRef({})
     const marqueeRef = useRef({ x: 0, y: 0 })
+    const lastEraseRef = useRef(null)
+
+    const eraseAlong = (from, to) => {
+        const radius = style.eraserSize / viewport.scale
+        const distance = Math.hypot(to.x - from.x, to.y - from.y)
+        const steps = Math.max(1, Math.ceil(distance / (radius / 2)))
+
+        const hit = new Set()
+
+        for (let i = 1; i <= steps; i++) {
+            const x = from.x + ((to.x - from.x) * i) / steps
+            const y = from.y + ((to.y - from.y) * i) / steps
+            findElementsInCircle(elements, x, y, radius).forEach((id) => hit.add(id))
+        }
+
+        if (hit.size) setElements((prev) => prev.filter((ele) => !hit.has(ele.id)))
+    }
 
     const startDrawing = (offsetX, offsetY) => {
         setDrawing(true)
+        onGesture?.(true)
 
         if (tool === "eraser") {
-            const target = findElementAtPoint(elements, offsetX, offsetY)
-            if (target) setElements(elements.filter((ele) => ele.id !== target.id))
+            const point = { x: offsetX, y: offsetY }
+            lastEraseRef.current = point
+            eraseAlong(point, point)
             return
         }
 
@@ -51,7 +72,7 @@ const useCanvasDrawing = (elements, setElements) => {
 
         setSelectedIds([])
 
-        const id = Date.now()
+        const id = createId()
         currentIdRef.current = id
         const element = createElement(id, tool, offsetX, offsetY, offsetX, offsetY, style)
         setElements([...elements, element])
@@ -61,8 +82,9 @@ const useCanvasDrawing = (elements, setElements) => {
         if (!drawing) return
 
         if (tool === "eraser") {
-            const target = findElementAtPoint(elements, offsetX, offsetY)
-            if (target) setElements((prev) => prev.filter((ele) => ele.id !== target.id))
+            const point = { x: offsetX, y: offsetY }
+            eraseAlong(lastEraseRef.current ?? point, point)
+            lastEraseRef.current = point
             return
         }
 
@@ -94,6 +116,8 @@ const useCanvasDrawing = (elements, setElements) => {
 
     const stopDrawing = () => {
         setDrawing(false)
+        lastEraseRef.current = null
+        onGesture?.(false)
 
         const drawnId = currentIdRef.current
         const drawn = elements.find((ele) => ele.id === drawnId)

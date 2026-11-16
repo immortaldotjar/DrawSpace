@@ -33,7 +33,11 @@ const Signup = () => {
       if (status === 400 || status === 429) {
         setError(err.response.data.message)
       } else if (!err.response) {
-        setError("You seem to be offline. Please check your connection.")
+        setError(
+          navigator.onLine
+            ? "Can't reach the server right now. Please try again in a moment."
+            : "You seem to be offline. Please check your connection."
+        )
       } else {
         setError("Something went wrong. Please try again.")
       }

@@ -28,7 +28,9 @@ const ZoomControl = () => {
     }, [])
 
     return (
-        <div className="fixed bottom-sm right-sm surface panel row-sm  borderPanel z-10 ">
+
+        <div className="surface panel row-sm borderPanel">
+        {/* <div className="fixed bottom-sm right-sm surface panel row-sm  borderPanel z-10 "> */}
             <ToolButton label={<FaMinus/>} onClick={zoomOUT} />
 
             <button onClick={resetViewScale} className="text-xs text-white/60 px-xs w-8 flex justify-center items-center">

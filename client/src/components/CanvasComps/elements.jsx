@@ -1,5 +1,9 @@
 import { pickStyle } from "./styleOptions";
 
+
+
+const createId = () => Date.now() * 1000 + Math.floor(Math.random() * 1000)
+
 const createElement = (id, type, x1, y1, x2, y2, style) => {
   if (type === "pencil") {
     return { id, type, points: [{ x: x1, y: y1 }], ...pickStyle(type, style) };
@@ -49,4 +53,4 @@ const isElementEmpty = (ele) => {
   return ele.x1 === ele.x2 && ele.y1 === ele.y2
 }
 
-export { createElement, moveElement, createTextElement, isElementEmpty };
+export { createId, createElement, moveElement, createTextElement, isElementEmpty };
