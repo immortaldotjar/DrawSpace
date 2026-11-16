@@ -4,8 +4,7 @@ import mongoose from "mongoose"
 import Board from "../models/Board.js"
 import protect from "../middleware/authMiddleware.js"
 import { joinLimiter } from "../middleware/rateLimitMiddleware.js"
-
-import { isLive, closeRoom, endRoom } from "../sockets/boardSocket.js"
+import { isLive, closeRoom, endRoom, kickUser } from "../sockets/boardSocket.js"
 
 const boardRoute = express.Router()
 
@@ -47,7 +46,7 @@ boardRoute.post("/join/:code", protect, joinLimiter, async (req, res) => {
         if (own) return res.json({ id: own._id, name: own.name, owner: true })
 
         const board = await Board.findOneAndUpdate(
-            { inviteCode: code },
+            { inviteCode: code, kicked: { $ne: userId } },
             { $addToSet: { members: userId } },
             { returnDocument: "after" }
         ).select("name")
@@ -67,7 +66,7 @@ boardRoute.get("/:id", protect, async (req, res) => {
         }
 
         const board = await Board.findOne({ _id: req.params.id, ...hasAccess(req.user._id) })
-            .select("-inviteCode -members")
+            .select("-inviteCode -members -kicked")
 
         if (!board) return res.status(404).json({ message: "Board not found" })
         res.json(board)
@@ -159,7 +158,6 @@ boardRoute.post("/:id/invite", protect, async (req, res) => {
     }
 })
 
-
 boardRoute.post("/:id/stop", protect, async (req, res) => {
     try {
         if (!mongoose.isValidObjectId(req.params.id)) {
@@ -176,6 +174,33 @@ boardRoute.post("/:id/stop", protect, async (req, res) => {
         await endRoom(req.params.id)
 
         res.json({ message: "Live session ended" })
+    } catch (err) {
+        res.status(500).json({ message: "Server error" })
+    }
+})
+
+boardRoute.post("/:id/kick", protect, async (req, res) => {
+    try {
+        const userId = req.body?.userId
+
+        if (!mongoose.isValidObjectId(req.params.id) || !mongoose.isValidObjectId(userId)) {
+            return res.status(400).json({ message: "Invalid request" })
+        }
+
+        if (String(userId) === String(req.user._id)) {
+            return res.status(400).json({ message: "You can't remove yourself" })
+        }
+
+        const board = await Board.findOneAndUpdate(
+            { _id: req.params.id, user: req.user._id },
+            { $pull: { members: userId }, $addToSet: { kicked: userId } }
+        ).select("_id")
+
+        if (!board) return res.status(404).json({ message: "Board not found" })
+
+        kickUser(req.params.id, userId)
+
+        res.json({ message: "Removed" })
     } catch (err) {
         res.status(500).json({ message: "Server error" })
     }

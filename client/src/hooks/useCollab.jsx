@@ -6,10 +6,9 @@ const SOCKET_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api")
 const FLUSH_DELAY = 50
 const RETRY_DELAY = 3000
 
-
-
-const useCollab = ({ board, token, elements, setElements, onLoaded, onRemote, onClosed, onEnded }) => {
+const useCollab = ({ board, token, elements, setElements, onLoaded, onRemote, onClosed, onEnded, onKicked }) => {
     const [status, setStatus] = useState("off")
+    const [people, setPeople] = useState({ owner: null, users: [] })
 
     const socketRef = useRef(null)
     const joinedRef = useRef(null)
@@ -22,8 +21,7 @@ const useCollab = ({ board, token, elements, setElements, onLoaded, onRemote, on
 
     useEffect(() => {
         elementsRef.current = elements
-
-        callbacksRef.current = { onLoaded, onRemote, onClosed, onEnded }
+        callbacksRef.current = { onLoaded, onRemote, onClosed, onEnded, onKicked }
     })
 
     const flush = () => {
@@ -48,6 +46,7 @@ const useCollab = ({ board, token, elements, setElements, onLoaded, onRemote, on
     useEffect(() => {
         if (!boardId || !token) {
             setStatus("off")
+            setPeople({ owner: null, users: [] })
             return
         }
 
@@ -95,6 +94,10 @@ const useCollab = ({ board, token, elements, setElements, onLoaded, onRemote, on
 
         socket.on("board:closed", () => callbacksRef.current.onClosed?.(boardId))
 
+        socket.on("board:presence", setPeople)
+
+        socket.on("board:kicked", () => callbacksRef.current.onKicked?.(boardId))
+
         socket.on("board:ended", () => callbacksRef.current.onEnded?.(boardId))
 
         return () => {
@@ -107,7 +110,7 @@ const useCollab = ({ board, token, elements, setElements, onLoaded, onRemote, on
         }
     }, [boardId, token, setElements])
 
-    return { status, locked: Boolean(boardId) && status !== "connected" }
+    return { status, people, locked: Boolean(boardId) && status !== "connected" }
 }
 
 export { useCollab }

@@ -359,11 +359,19 @@ const useWorkspaces = (user, token) => {
         toast.success("Live session ended")
     }
 
+    const kickMember = async (id, userId) => {
+        try {
+            await api.post(`/boards/${id}/kick`, { userId }, { headers })
+        } catch {
+            toast.error("Couldn't remove that person. Try again.")
+        }
+    }
+
     return {
         elements, setElements, workspaces, activeId,
         selectWorkspace,
         createWorkspace, renameWorkspace,
-        deleteWorkspace, dropWorkspace, shareWorkspace, stopSharing, markStopped, syncPending
+        deleteWorkspace, dropWorkspace, shareWorkspace, stopSharing, markStopped, kickMember, syncPending
     }
 }
 
