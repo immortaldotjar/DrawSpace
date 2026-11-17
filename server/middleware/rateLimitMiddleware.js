@@ -26,4 +26,14 @@ const joinLimiter = rateLimit({
     message: { message: "Too many attempts. Please try again later." },
 })
 
-export { signinLimiter, signupLimiter, joinLimiter }
+
+const adminLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    skipSuccessfulRequests: true,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: { message: "Too many attempts. Please try again in 15 minutes." },
+})
+
+export { signinLimiter, signupLimiter, joinLimiter, adminLimiter }
