@@ -55,10 +55,6 @@ const pickStyle = (type, source) =>
 
 // const widthLabel = (value) => <span className="w-5 bg-current" style={{ height: value }} />
 
-const lineLabel = (value) => (
-    <span className="w-5 border-t-2 border-current" style={{ borderTopStyle: value }} />
-)
-
 const STYLE_OPTIONS = [
     { key: "color", label: "Color", kind: "color" },
     {

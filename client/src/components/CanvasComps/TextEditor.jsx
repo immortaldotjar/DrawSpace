@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react'
-import { TEXT_FONT, TEXT_LINE_HEIGHT, TEXT_SIZE } from './text'
+import { useEffect, useRef } from 'react'
+import { TEXT_FONT, TEXT_LINE_HEIGHT } from './text'
 
 const TextEditor = ({ left, top, initialText, fontSize, color, scale, onCommit }) => {
 

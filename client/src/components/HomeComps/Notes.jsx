@@ -3,8 +3,6 @@ import StickIt  from "cozy-stickit"
 import { PencilSparkles ,Zap } from "@sketchyicons/react";
 
 import {
-  PiPencilSimpleLine,
-  PiLightning,
   PiWifiSlash,
   PiCloudCheck,
   PiSquaresFour,

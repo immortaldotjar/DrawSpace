@@ -1,4 +1,4 @@
-import React, { Children, createContext, useContext, useState } from 'react'
+import { createContext, useContext, useState } from 'react'
 const ViewportContext = createContext()
 
 const MIN_SCALE = 0.1, MAX_SCALE = 4
