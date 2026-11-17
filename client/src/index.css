@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: "Handrawn";
-  src: url(./assets/Handrawn.ttf);
+  src: url(./assets/Handrawn.otf);
 }
 
 /* :root {
@@ -237,6 +237,6 @@ body {
 
 
   .tool-key {
-    @apply absolute bottom-0 right-0.5 text-key leading-none uppercase text-white/50 pointer-events-none;
+    @apply absolute bottom-0.75 right-0.75 text-key leading-none uppercase text-white/50 pointer-events-none;
   }
 }

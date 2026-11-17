@@ -1,11 +1,21 @@
 import { useState } from "react"
 
-import { FaCheck as Yes, FaLinkSlash as Stop, FaShareNodes as Share } from "react-icons/fa6";
+// import { FaCheck as Yes, FaLinkSlash as Stop, FaShareNodes as Share } from "react-icons/fa6";
 
-import { MdCancel as No } from "react-icons/md";
+// import { MdCancel as No } from "react-icons/md";
 
-import { FaTrashAlt as Delete } from "react-icons/fa";
-import { MdModeEditOutline as Edit } from "react-icons/md";
+// import { FaTrashAlt as Delete } from "react-icons/fa";
+// import { MdModeEditOutline as Edit } from "react-icons/md";
+
+import { 
+    CircleCheck as Yes,
+    CircleX as No,
+    Unlink as Stop,
+    Share2 as Share,
+    SquarePen as Edit,
+    Trash2 as Delete
+    
+ } from "@sketchyicons/react";
 
 const BoardItem = ({ board, active, onSelect, onRename, onDelete, onShare, onStop }) => {
     const [mode, setMode] = useState("view")
@@ -40,7 +50,7 @@ const BoardItem = ({ board, active, onSelect, onRename, onDelete, onShare, onSto
                 onChange={(e) => setDraft(e.target.value)}
                 onBlur={saveEdit}
                 onKeyDown={(e) => e.key === "Enter" && saveEdit()}
-                className="input w-68 text-sm"
+                className="input w-67 text-sm"
             />
         )
     }

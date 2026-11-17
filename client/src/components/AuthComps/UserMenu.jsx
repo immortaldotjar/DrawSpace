@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
 
-import { FiUser as User } from "react-icons/fi";
+// import { FiUser as User } from "react-icons/fi";
+
+
+import { User } from "@sketchyicons/react";
 
 const UserMenu = ({ user, onSignout, className = "fixed top-1.5 right-xs z-20" ,bg }) => {
     const [open, setOpen] = useState(false)
@@ -24,7 +27,7 @@ const UserMenu = ({ user, onSignout, className = "fixed top-1.5 right-xs z-20" ,
         <div ref={ref} className={className}>
             <button
                 onClick={() => setOpen((open) => !open)}
-                className={`h-full  text-white font-normal borderPanel hover:bg-white/10 ${bg} flex justify-center items-center gap-4 px-3 py-1`}
+                className={`h-full  text-white font-extrabold borderPanel hover:bg-white/10 ${bg} flex justify-center items-center gap-4 px-3 py-1 font-hand `}
             >
 
                 <User className="ringBtn ring-white/10 rounded-xs " />

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react"
 import { HexColorPicker } from "react-colorful"
 
-import { IoMdColorPalette as Color } from "react-icons/io";
+// import { IoMdColorPalette as Color } from "react-icons/io";
 
+import { Palette as Color } from "@sketchyicons/react";
 
 const ColorPicker = ({ color, onChange, active }) => {
     const [pos, setPos] = useState(null)
@@ -40,7 +41,7 @@ const ColorPicker = ({ color, onChange, active }) => {
                 ref={buttonRef}
                 title="Pick a color"
                 onClick={toggle}
-                className={`tool-dot flex justify-center items-center ${active ? "ringBtn" : ""}`}
+                className={`tool-dot flex justify-center items-center hover:ring-2 hover:ring-offset-2 hover:ring-offset-dark hover:ring-white/50 transition-all ${active ? "ringBtn" : ""}`}
             >
                 <Color color={color} />
             </button>

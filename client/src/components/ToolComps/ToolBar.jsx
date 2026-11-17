@@ -1,16 +1,17 @@
 import React, { useEffect } from "react";
-import { PiCursorClick as Select } from "react-icons/pi";
+// import { PiCursorClick as Select } from "react-icons/pi";
 
-import { HiPencil as Pencil } from "react-icons/hi2";
-import { TbRectangle as Rectangle } from "react-icons/tb";
-import { FaRegCircle as Circle } from "react-icons/fa"
-import { LuEraser as Eraser } from "react-icons/lu";
 
-import { BsDashLg as Line } from "react-icons/bs";
+// import { HiPencil as Pencil } from "react-icons/hi2";
+// import { TbRectangle as Rectangle } from "react-icons/tb";
+// import { FaRegCircle as Circle } from "react-icons/fa"
+// import { LuEraser as Eraser } from "react-icons/lu";
+
+// import { BsDashLg as Line } from "react-icons/bs";
 import { useDraw } from "../../context/DrawContext.jsx";
 import ToolButton from "./ToolButton.jsx";
 
-import { TfiBrushAlt as Reset } from "react-icons/tfi";
+// import { TfiBrushAlt as Reset } from "react-icons/tfi";
 
 import ColorPicker from "./ColorPicker.jsx"
 
@@ -18,12 +19,26 @@ import { isTyping } from "./keys.jsx";
 
 import { COLORS as colors } from "../CanvasComps/styleOptions.jsx";
 
+
+
+import { 
+    PencilSparkles as Pencil ,
+    Eraser,
+    Circle,
+    Square as Rectangle,
+    Slash as Line,
+
+    BrushCleaning as Reset,
+
+    MousePointerClick as Select
+
+} from "@sketchyicons/react";
 const tools = [
     { name: "selection", title: "Selection", key: "s", label: <Select /> },
-    { name: "pencil", title: "Pencil", key: "p", label: <Pencil /> },
     { name: "line", title: "Line", key: "l", label: <Line /> },
     { name: "rectangle", title: "Rectangle", key: "r", label: <Rectangle /> },
     { name: "ellipse", title: "Ellipse", key: "o", label: <Circle /> },
+    { name: "pencil", title: "Pencil", key: "p", label: <Pencil /> },
     { name: "eraser", title: "Eraser", key: "e", label: <Eraser /> },
 ]
 

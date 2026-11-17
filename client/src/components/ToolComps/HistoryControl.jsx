@@ -1,7 +1,9 @@
 import { useEffect } from "react"
-import { LuUndo2 as Undo, LuRedo2 as Redo } from "react-icons/lu"
+// import { LuUndo2 as Undo, LuRedo2 as Redo } from "react-icons/lu"
 import ToolButton from "./ToolButton"
 import { isTyping } from "./keys"
+
+import { Undo2 as Undo,Redo2 as Redo } from "@sketchyicons/react";
 
 const HistoryControl = ({ undo, redo, canUndo, canRedo }) => {
     useEffect(() => {
