@@ -6,6 +6,9 @@ import Signin from "./components/AuthComps/Signin.jsx";
 import Signup from "./components/AuthComps/Signup.jsx";
 import { useVisit } from "./context/VisitContext.jsx";
 
+import AdminLogin from "./pages/AdminLogin.jsx";
+import AdminDashboard from "./pages/AdminDashboard.jsx";
+
 import JoinBoard from "./pages/JoinBoard.jsx";
 
 const App = () => {
@@ -30,9 +33,13 @@ const App = () => {
 
       <Route path="/join/:code" element={<JoinBoard />} />
 
+      <Route path="/admin" element={<AdminDashboard />} />
       <Route element={<AuthLayout />}>
         <Route path="/signin" element={<Signin />} />
+        
         <Route path="/signup" element={<Signup />} />
+
+        <Route path="/admin/login" element={<AdminLogin />} />
       </Route>
     </Routes>
   );

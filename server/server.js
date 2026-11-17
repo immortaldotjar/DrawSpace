@@ -9,6 +9,8 @@ import authRoutes from "./routes/authRoutes.js"
 import boardRoutes from "./routes/boardRoutes.js"
 import { registerBoardSocket } from "./sockets/boardSocket.js"
 
+
+import adminRoutes from "./routes/adminRoutes.js"
 dotenv.config()
 db()
 
@@ -38,6 +40,8 @@ app.get("/api/health", (req, res) => {
 })
 
 app.use("/api/auth", express.json({ limit: "10kb" }), authRoutes)
+app.use("/api/admin", express.json({ limit: "10kb" }), adminRoutes)
+
 app.use("/api/boards", express.json({ limit: "10mb" }), boardRoutes)
 
 registerBoardSocket(io)
