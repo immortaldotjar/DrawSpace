@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from "react-router";
+import { Routes, Route } from "react-router";
 import Home from "./pages/Home.jsx";
 import Board from "./pages/Board.jsx";
 import AuthLayout from "./layouts/AuthLayout.jsx";
@@ -18,17 +18,7 @@ const App = () => {
 
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-          isFirstVisit ? (
-            <Home onEnter={markVisited} />
-          ) : (
-            // <Navigate to="/blackboard" replace />
-            <Home onEnter={markVisited} />
-          )
-        }
-      />
+      <Route path="/" element={<Home onEnter={markVisited} />} />
       <Route path="/blackboard" element={<Board />} />
 
       <Route path="/join/:code" element={<JoinBoard />} />

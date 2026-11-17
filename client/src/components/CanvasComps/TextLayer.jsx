@@ -1,4 +1,3 @@
-import React from 'react'
 import { TEXT_FONT, TEXT_LINE_HEIGHT } from './text'
 
 

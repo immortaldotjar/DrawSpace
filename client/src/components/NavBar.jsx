@@ -1,5 +1,3 @@
-import React from "react";
-
 import { TbWriting as Draw } from "react-icons/tb";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router";

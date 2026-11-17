@@ -1,5 +1,3 @@
-import React from "react"
-
 const Button = ({ children, type = "button", onClick, variant = "primary", className = "" }) => {
   const variants = {
     primary: "btn-dark ",

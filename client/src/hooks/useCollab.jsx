@@ -6,6 +6,8 @@ const SOCKET_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000/api")
 const FLUSH_DELAY = 50
 const RETRY_DELAY = 3000
 
+const PING_DELAY = 10000
+
 const useCollab = ({ board, token, elements, setElements, onLoaded, onRemote, onClosed, onEnded, onKicked }) => {
     const [status, setStatus] = useState("off")
     const [people, setPeople] = useState({ owner: null, users: [] })
@@ -57,6 +59,15 @@ const useCollab = ({ board, token, elements, setElements, onLoaded, onRemote, on
 
         let retry = null
 
+        const ping = setInterval(() => {
+            if (!joinedRef.current) return
+
+            const sent = performance.now()
+            socket.emit("board:ping", () => socket.emit("board:rtt", Math.round(performance.now() - sent)))
+        }, PING_DELAY)
+
+
+
         const join = () => {
             socket.emit("board:join", boardId, (res) => {
                 if (res?.error === "Board not found") {
@@ -102,6 +113,8 @@ const useCollab = ({ board, token, elements, setElements, onLoaded, onRemote, on
 
         return () => {
             clearTimeout(retry)
+
+            clearInterval(ping)
             clearTimeout(timerRef.current)
             timerRef.current = null
             joinedRef.current = null

@@ -1,13 +1,30 @@
+import { useCallback, useState } from "react"
 import { Navigate, useNavigate } from "react-router"
-import Button from "../components/Button"
-import StatCard from "../components/AdminComps/StatCard"
-import ChartCard from "../components/AdminComps/ChartCard"
-import { DayLine, DayBars, RankBars, Distribution, Donut } from "../components/AdminComps/charts"
-import { clearAdminToken, useAdminStats } from "../hooks/useAdmin"
+import { RefreshCw as Refresh, LogOut as Logout } from "@sketchyicons/react"
+import UserManagement from "../components/AdminComps/UserManagement"
+import { OverviewPanel, StoragePanel, LivePanel, SecurityPanel } from "../components/AdminComps/StatsPanels"
+import { formatUptime } from "../components/AdminComps/format"
+import { clearAdminToken, getAdminToken, useAdminStats, useAdminLive } from "../hooks/useAdmin"
+
+const TABS = [
+    { key: "overview", label: "Overview" },
+    { key: "storage", label: "Storage" },
+    { key: "live", label: "Live" },
+    { key: "security", label: "Security" },
+    { key: "users", label: "Users" },
+]
+
+const WATCHES_LIVE = ["live", "security"]
 
 const AdminDashboard = () => {
     const navigate = useNavigate()
-    const { stats, loading, error, expired, reload } = useAdminStats()
+    const [expired, setExpired] = useState(!getAdminToken())
+    const [tab, setTab] = useState("overview")
+
+    const handleExpired = useCallback(() => setExpired(true), [])
+
+    const { stats, loading, error, reload } = useAdminStats(handleExpired)
+    const { live, error: liveError } = useAdminLive(handleExpired, WATCHES_LIVE.includes(tab))
 
     if (expired) return <Navigate to="/admin/login" replace />
 
@@ -17,60 +34,44 @@ const AdminDashboard = () => {
     }
 
     return (
-        <div className="min-h-screen bg-neutral-950 text-neutral-100 p-lg flex flex-col gap-lg">
-            <header className="row-sm justify-between">
+        <div className="min-h-screen bg-dark text-cream p-lg flex flex-col gap-lg">
+            <header className="row-sm justify-between flex-wrap">
                 <div>
-                    <h1 className="font-hand text-3xl">DrawSpace Admin</h1>
-                    <p className="text-sm text-muted">Usage overview</p>
+                    <h1 className="font-hand text-3xl text-cream">DrawSpace Admin</h1>
+                    {live && <p className="text-sm text-cream/70">Up {formatUptime(live.uptime)}</p>}
                 </div>
 
                 <div className="row-sm">
-                    <Button onClick={reload}>Refresh</Button>
-                    <Button onClick={handleSignout}>Sign out</Button>
+                    <button onClick={reload} className="row-sm rounded-md bg-note-yellow px-md py-sm text-sm text-dark transition-colors hover:bg-note-peach">
+                        <Refresh /> Refresh
+                    </button>
+                    <button onClick={handleSignout} className="row-sm rounded-md border border-white/15 bg-dark px-md py-sm text-sm text-cream transition-colors hover:bg-white/10">
+                        <Logout /> Sign out
+                    </button>
                 </div>
             </header>
 
-            {error && <p className="text-sm text-red-400">{error}</p>}
+            <nav className="row-sm flex-wrap border border-white/10 rounded-md bg-dark p-xs gap-xs">
+                {TABS.map((item) => (
+                    <button
+                        key={item.key}
+                        onClick={() => setTab(item.key)}
+                        className={`rounded-md px-md py-xs text-sm transition-colors ${tab === item.key ? "bg-note-yellow text-dark" : "text-cream/70 hover:bg-white/10 hover:text-cream"}`}
+                    >
+                        {item.label}
+                    </button>
+                ))}
+            </nav>
 
-            {loading && !stats && <p className="text-sm text-muted">Loading...</p>}
+            {error && <p className="text-sm text-note-pink">{error}</p>}
 
-            {stats && (
-                <>
-                    <div className="grid grid-cols-2 lg:grid-cols-5 gap-md">
-                        <StatCard label="Total users" value={stats.totals.users} />
-                        <StatCard label="Total boards" value={stats.totals.boards} />
-                        <StatCard label="Boards per user" value={stats.totals.avgBoards} />
-                        <StatCard label="Shared boards" value={stats.totals.sharedBoards} />
-                        <StatCard label="Shapes drawn" value={stats.totals.shapes} />
-                    </div>
+            {loading && !stats && <p className="text-sm text-cream/70">Loading...</p>}
 
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-md">
-                        <ChartCard title="New users (last 30 days)">
-                            <DayLine data={stats.signups} />
-                        </ChartCard>
-
-                        <ChartCard title="Boards created (last 30 days)">
-                            <DayBars data={stats.boardsCreated} />
-                        </ChartCard>
-
-                        <ChartCard title="Boards per user (top 10)">
-                            <RankBars data={stats.topUsers} />
-                        </ChartCard>
-
-                        <ChartCard title="Users by number of boards">
-                            <Distribution data={stats.distribution} />
-                        </ChartCard>
-
-                        <ChartCard title="Shapes by type">
-                            <Donut data={stats.shapes} nameKey="type" valueKey="count" />
-                        </ChartCard>
-
-                        <ChartCard title="Private vs shared boards">
-                            <Donut data={stats.sharing} nameKey="name" valueKey="value" />
-                        </ChartCard>
-                    </div>
-                </>
-            )}
+            {stats && tab === "overview" && <OverviewPanel stats={stats} />}
+            {stats && tab === "storage" && <StoragePanel stats={stats} />}
+            {stats && tab === "security" && <SecurityPanel stats={stats} live={live} />}
+            {tab === "live" && <LivePanel live={live} error={liveError} />}
+            {tab === "users" && <UserManagement onExpired={handleExpired} />}
         </div>
     )
 }
