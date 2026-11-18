@@ -14,13 +14,17 @@ const Home = ({ onEnter }) => {
     navigate("/blackboard")
   }
 
+  const handleSectionNavigate = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+  }
+
   return (
     <div className="min-h-screen bg-dark frame">
       <div className="surface frame">
-        <NavBar onStart={handleStart} />
+        <NavBar onStart={handleStart} onNavigate={handleSectionNavigate} />
 
         <div id="home" className="scroll-mt-20">
-          <Hero onStart={handleStart} />
+          <Hero onStart={handleStart} onNavigate={handleSectionNavigate} />
         </div>
 
         <BoardSection onStart={handleStart} />
