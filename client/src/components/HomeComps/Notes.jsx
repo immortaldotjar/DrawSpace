@@ -1,25 +1,18 @@
 import StickIt  from "cozy-stickit"
 
-import { PencilSparkles ,Zap } from "@sketchyicons/react";
+import { NotebookPen,School,GraduationCap ,CodeXml ,Presentation,LayoutTemplate,Lightbulb,GitBranch} from "@sketchyicons/react";
 
-import {
-  PiWifiSlash,
-  PiCloudCheck,
-  PiSquaresFour,
-  PiPalette,
-  PiShieldCheck,
-  PiMagnifyingGlassPlus,
-} from "react-icons/pi"
+
 
 const notes = [
-  { title: "Sketchy", icon: <PencilSparkles />, text: "Shapes get a real hand-drawn look, powered by RoughJS." },
-  { title: "Instant", icon: <Zap />, text: "No sign-up needed. Open the board and start drawing." },
-  { title: "Offline", icon: <PiWifiSlash />, text: "Works without internet. Changes sync when you're back online." },
-  { title: "Sync", icon: <PiCloudCheck />, text: "Sign in and your boards are saved to the cloud automatically." },
-  { title: "Boards", icon: <PiSquaresFour />, text: "Create, rename and delete as many boards as you like." },
-  { title: "Styles", icon: <PiPalette />, text: "Colors, stroke widths, dashed lines, fills and font sizes." },
-  { title: "Secure", icon: <PiShieldCheck />, text: "Passwords are hashed and sign-in attempts are rate limited." },
-  { title: "Infinite", icon: <PiMagnifyingGlassPlus />, text: "Pan and zoom freely." },
+  { title: "Notes", icon: <NotebookPen />, text: "Keep quick visual notes that still work with no internet." },
+  { title: "Teaching", icon: <School />, text: "Explain a concept live, then share the board with the class." },
+  { title: "Studying", icon: <GraduationCap />, text: "Solve problems and revise together with friends, from any device." },
+  { title: "Diagrams", icon: <CodeXml />, text: "Sketch system designs, database schemas and API flows." },
+  { title: "Meetings", icon: <Presentation />, text: "Map out agendas and decisions while everyone joins in." },
+  { title: "Wireframes", icon: <LayoutTemplate />, text: "Rough out app screens and layouts before any design work." },
+  { title: "BrainFuzz", icon: <Lightbulb />, text: "Dump ideas fast on an endless canvas and sort them later." },
+  { title: "Flowcharts", icon: <GitBranch />, text: "Draw processes, mind maps and plans with a hand-drawn look." },
 ]
 
 const Notes = () => {

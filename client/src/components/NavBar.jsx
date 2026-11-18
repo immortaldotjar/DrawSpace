@@ -6,13 +6,13 @@ import UserMenu from "./AuthComps/UserMenu";
 
 
 const links = [
-  { label: "Home", id: "" },
+  { label: "Home", id: "home" },
   { label: "Board", id: "board" },
   { label: "About", id: "about" },
   { label: "Contact", id: "contact" },
 ]
 
-const Navbar = ({ onStart }) => {
+const Navbar = ({ onStart, onNavigate }) => {
   const { user } = useAuth()
 
   const nav = useNavigate()
@@ -28,7 +28,14 @@ const Navbar = ({ onStart }) => {
         <ul className="hidden md:flex row-md text-md text-white font-hand font-bold">
           {links.map((link) => (
             <li key={link.id}>
-              <a href={`#${link.id}`} className="cursor-pointer hover:text-yellow-200">
+              <a
+                href={`#${link.id}`}
+                onClick={(event) => {
+                  event.preventDefault()
+                  onNavigate(link.id)
+                }}
+                className="cursor-pointer hover:text-yellow-200"
+              >
                 {link.label}
               </a>
             </li>
