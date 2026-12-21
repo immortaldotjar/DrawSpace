@@ -30,7 +30,8 @@ import {
 
     BrushCleaning as Reset,
 
-    MousePointerClick as Select
+    MousePointerClick as Select,
+    StickyNote as Sticky
 
 } from "@sketchyicons/react";
 const tools = [
@@ -39,6 +40,7 @@ const tools = [
     { name: "rectangle", title: "Rectangle", key: "r", label: <Rectangle /> },
     { name: "ellipse", title: "Ellipse", key: "o", label: <Circle /> },
     { name: "pencil", title: "Pencil", key: "p", label: <Pencil /> },
+    { name: "sticky", title: "Sticky note", key: "n", label: <Sticky /> },
     { name: "eraser", title: "Eraser", key: "e", label: <Eraser /> },
 ]
 

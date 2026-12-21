@@ -1,8 +1,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
 import api from "../../api/axios"
-import Input from "../components/Input"
-import Button from "../components/Button"
+import AuthCard from "../components/AuthComps/AuthCard"
 import { setAdminToken } from "../hooks/useAdmin"
 
 const AdminLogin = () => {
@@ -41,16 +40,17 @@ const AdminLogin = () => {
     }
 
     return (
-        <form onSubmit={handleSubmit} className="auth-card">
-            <h1 className="text-xl font-semibold text-neutral-100 text-center">Admin log in</h1>
-
-            <Input label="Email" type="email" name="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter admin email" />
-            <Input label="Password" type="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter admin password" />
-
-            {error && <p className="text-sm text-red-400">{error}</p>}
-
-            <Button type="submit" className="w-full">Log in</Button>
-        </form>
+        <AuthCard title="Admin log in" onSubmit={handleSubmit} error={error}>
+            <label>
+                Email
+                <input type="email" name="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter admin email" />
+            </label>
+            <label>
+                Password
+                <input type="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter admin password" />
+            </label>
+            <button type="submit">Log in</button>
+        </AuthCard>
     )
 }
 

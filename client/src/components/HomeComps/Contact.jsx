@@ -1,8 +1,7 @@
-import { FiMail as Mail, FiGithub as Github,FiInstagram as Insta  } from "react-icons/fi"
-
-
-import { FaXTwitter as X} from "react-icons/fa6";
+import { FiMail as Mail, FiGithub as Github, FiInstagram as Insta } from "react-icons/fi"
+import { FaXTwitter as X } from "react-icons/fa6"
 import Section from "../Section"
+import Note from "../Note"
 
 import bug from "../../assets/bug.webp"
 
@@ -15,33 +14,30 @@ const contacts = [
 
 const Contact = () => {
   return (
-    <Section id="contact" title="Contact">
-      <p className="w-full font-hand text-2xl text-center ">
-        Found a bug or have an idea? Get in touch.
-      </p>
+    <Section id="contact" kicker="07" title="Contact">
+      <div className="grid items-center gap-2xl md:grid-cols-2">
+        <div className="stack-sm gap-lg">
+          <p className="text-4xl">Found a bug or have an idea? Get in touch.</p>
 
-      <div className="flex gap-2 justify-center items-center">
-
-
-
-        <div className="flex flex-col gap-5 p-10 justify-center">
-          {contacts.map((contact) => (
-            <a
-              key={contact.label}
-              href={contact.href}
-              target="_blank"
-              rel="noreferrer"
-              className=" h-fit border border-white/5 rounded-[8px] px-5 py-2 row-sm bg-white/10 text-white hover:text-yellow-200"
-            >
-              {contact.icon}
-              {contact.label}
-            </a>
-          ))}
+          <ul className="flex flex-col">
+            {contacts.map((contact) => (
+              <li key={contact.label}>
+                <a
+                  href={contact.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="row-md border-b border-dashed border-chalk/30 py-sm text-2xl hover:pl-md hover:text-accent transition-all"
+                >
+                  {contact.icon}
+                  {contact.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <img src={bug} alt="bugorfeature" className="h-60 rounded-[8px]" />
+        <Note color="var(--color-chalk)" tilt={-2} image={bug} imageAlt="bug or feature" imageHeight="auto" radius={10} fold={0} padding="1rem" tapeStyle="none" borderStyle="stitched"/>
       </div>
-
     </Section>
   )
 }

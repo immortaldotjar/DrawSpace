@@ -1,7 +1,6 @@
 import { useState } from "react"
 import { Link, useNavigate } from "react-router"
-import Input from "../Input"
-import Button from "../Button"
+import AuthCard from "./AuthCard"
 import { useAuth } from "../../context/AuthContext"
 
 const Signup = () => {
@@ -45,20 +44,24 @@ const Signup = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className={`auth-card `} >
-      <h1 className="text-xl font-semibold text-neutral-100 text-center">Create account</h1>
-      <Input label="Name" name="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter a username" />
-      <Input label="Email" type="email" name="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter email" />
-      <Input label="Password" type="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter password" />
-
-      {error && <p className="text-sm text-red-400">{error}</p>}
-
-      <Button type="submit" className="w-full">Sign up</Button>
-
-      <p className="text-sm text-muted text-center">
-        Already have an account? <Link to="/signin" className="text-neutral-100 underline">Log in</Link>
+    <AuthCard title="Create account" onSubmit={handleSubmit} error={error} >
+      <label>
+        Name
+        <input name="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter a username" />
+      </label>
+      <label>
+        Email
+        <input type="email" name="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter email" />
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter password" />
+      </label>
+      <button type="submit">Sign up</button>
+      <p>
+        Already have an account? <Link to="/signin">Log in</Link>
       </p>
-    </form>
+    </AuthCard>
   )
 }
 

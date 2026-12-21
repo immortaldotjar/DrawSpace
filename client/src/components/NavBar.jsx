@@ -1,9 +1,8 @@
-import { TbWriting as Draw } from "react-icons/tb";
-import { useAuth } from "../context/AuthContext";
-import { useNavigate } from "react-router";
-
-import UserMenu from "./AuthComps/UserMenu";
-
+import { TbWriting as Draw } from "react-icons/tb"
+import { useAuth } from "../context/AuthContext"
+import { useNavigate } from "react-router"
+import UserMenu from "./AuthComps/UserMenu"
+import Sketch from "./Sketch"
 
 const links = [
   { label: "Home", id: "home" },
@@ -14,18 +13,17 @@ const links = [
 
 const Navbar = ({ onStart, onNavigate }) => {
   const { user } = useAuth()
-
   const nav = useNavigate()
 
   return (
-    <nav className="row-sm justify-between h-10 sticky top-md z-30 bg-transparent">
+    <header className="sticky top-0 z-30 border-b border-dashed border-chalk/30 bg-ink/95">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-sm px-md font-hand text-chalk md:gap-md md:px-xl">
+        <button onClick={() => onNavigate("home")} className="row-sm shrink-0 text-2xl md:text-3xl">
+          <Draw className="text-accent" />
+          DrawSpace
+        </button>
 
-      <div className="bg-neutral-900 pill h-full ring-white/10 ring" />
-
-      <div className="bg-neutral-900 pill w-full flex justify-center items-center h-full ring-white/10 ring">
-
-      
-        <ul className="hidden md:flex row-md text-md text-white font-hand font-bold">
+        <ul className="hidden md:flex row-md gap-xl text-xl">
           {links.map((link) => (
             <li key={link.id}>
               <a
@@ -34,34 +32,32 @@ const Navbar = ({ onStart, onNavigate }) => {
                   event.preventDefault()
                   onNavigate(link.id)
                 }}
-                className="cursor-pointer hover:text-yellow-200"
+                className="underline-offset-8 hover:text-accent hover:underline hover:decoration-wavy"
               >
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
-      </div>
 
-      <button onClick={onStart} className="btn-dark text-2xl h-full px-2 w-fit shrink-0 rounded-[8px] font-extrabold hover:text-yellow-200  ring ring-white/10 hover:ring-white/20 ">
-        <Draw />
-      </button>
+        <div className="row-md">
+          {user ? (
+            <UserMenu user={user} className="relative z-20 h-10" bg="rounded-[8px] ring ring-white/10" />
+          ) : (
+            <button onClick={() => nav("/signup")} className="hidden text-xl text-accent hover:underline hover:decoration-wavy md:block">
+              Sign up
+            </button>
+          )}
 
-      {user ? (
-        <UserMenu user={user} className="relative h-full z-20 " bg="bg-neutral-900 rounded-[8px] ring-white/10 ring"/>
-      ) : (
-        <button
-          onClick={() => nav("/signup")}
-          className="btn-dark text-sm h-full w-40 shrink-0 rounded-[8px] font-hand font-extrabold hover:text-yellow-200 ring ring-white/10 hover:ring-white/20 "
-        >
-          Get Started
-        </button>
-      )}
+          <Sketch as="button" onClick={onStart} className="px-md py-xs text-lg hover:text-accent md:px-lg md:text-xl">
+            <span className="hidden sm:inline">Open board</span>
+            <span className="sm:hidden">Draw</span>
+          </Sketch>
+        </div>
+      </nav>
+    </header>
+  )
+}
 
-
-    </nav>
-  );
-};
-
-export default Navbar;
+export default Navbar
 export { links }

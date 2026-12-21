@@ -31,7 +31,7 @@ const UserManagement = ({ onExpired }) => {
     }
 
     return (
-        <section className="surface panel borderPanel p-md flex flex-col gap-md bg-dark">
+        <section className="flex flex-col gap-md rounded-[5px] border border-white/10 bg-[#292932] p-md">
             <div className="row-sm justify-between flex-wrap">
                 <div>
                     <h2 className="text-sm text-cream">Users</h2>
@@ -92,10 +92,10 @@ const UserManagement = ({ onExpired }) => {
             <div className="row-sm justify-end text-xs text-cream/70">
                 <span>Page {page} of {pages}</span>
 
-                <button disabled={page <= 1} onClick={() => setPage(page - 1)} className="p-xs text-cream disabled:opacity-30 disabled:pointer-events-none hover:bg-white/10 rounded-md transition">
+                <button disabled={page <= 1} onClick={() => setPage(page - 1)} className="p-xs text-cream disabled:opacity-30 disabled:pointer-events-none hover:bg-white/10 rounded-[5px] transition">
                     <Prev />
                 </button>
-                <button disabled={page >= pages} onClick={() => setPage(page + 1)} className="p-xs text-cream disabled:opacity-30 disabled:pointer-events-none hover:bg-white/10 rounded-md transition">
+                <button disabled={page >= pages} onClick={() => setPage(page + 1)} className="p-xs text-cream disabled:opacity-30 disabled:pointer-events-none hover:bg-white/10 rounded-[5px] transition">
                     <Next />
                 </button>
             </div>
@@ -110,7 +110,7 @@ const FragmentRow = ({ user, open, boards, confirming, onToggle, onAsk, onCancel
                 <td className="py-sm pr-md">
                     <div className="row-sm">
                         <span
-                            className="grid size-8 shrink-0 place-items-center rounded-md bg-note-yellow font-hand uppercase text-dark"
+                            className="grid size-8 shrink-0 place-items-center rounded-[5px] bg-note-yellow font-hand uppercase text-dark"
                         >
                             {user.name[0]}
                         </span>
@@ -149,7 +149,7 @@ const FragmentRow = ({ user, open, boards, confirming, onToggle, onAsk, onCancel
             {open && (
                 <tr>
                     <td colSpan={5} className="pb-sm">
-                        <div className="rounded-md bg-dark p-sm flex flex-col gap-xs">
+                        <div className="rounded-[5px] bg-dark p-sm flex flex-col gap-xs">
                             {boards === undefined && <p className="text-xs text-cream/70">Loading boards...</p>}
                             {boards === false && <p className="text-xs text-note-pink">Couldn't load boards.</p>}
                             {boards?.length === 0 && <p className="text-xs text-cream/70">No boards yet</p>}

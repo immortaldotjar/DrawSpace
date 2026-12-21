@@ -37,8 +37,12 @@ html{
     clip-path: polygon(100% 26%, 100% 100%, 33% 100%, 32% 70%, 0% 70%, 0% 0%, 74% 0%, 74% 26%);
   }
 
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(89, 31, 116, 0.297) 1px, transparent 1px);
+    background-size: 24px 24px;
+    
+  }
 }
-
 
 
 @theme {
@@ -49,6 +53,9 @@ html{
 
   --color-brand: #6b7340;
   --color-brand-dark: #4f5730;
+  --color-ink: #232329;
+  --color-chalk: #f7f3d6;
+  --color-accent: #b1c36b;
   --color-cream: #f7f3d6;
   --color-mint: #a9d6a3;
 
@@ -162,6 +169,42 @@ body {
 
   .text-layer-item {
     @apply fixed m-0 p-0 whitespace-pre pointer-events-none select-none z-10;
+  }
+
+  .sticky-item {
+    @apply fixed m-0 p-0 origin-top-left pointer-events-none select-none z-10;
+  }
+
+  .sticky-text {
+    @apply size-full overflow-hidden whitespace-pre-wrap wrap-break-word;
+  }
+
+  .sticky-field {
+    @apply size-full m-0 p-0 border-0 outline-none bg-transparent resize-none pointer-events-auto text-inherit;
+  }
+
+  .shape-text {
+    @apply fixed m-0 p-0 origin-top-left pointer-events-none select-none z-10;
+  }
+
+  .shape-text-box {
+    @apply absolute grid place-content-center text-center;
+  }
+
+  .shape-text-label {
+    @apply whitespace-pre-wrap wrap-break-word;
+  }
+
+  .shape-text-mirror {
+    @apply col-start-1 row-start-1 invisible min-w-2 whitespace-pre-wrap wrap-break-word;
+  }
+
+  .shape-text-field {
+    @apply col-start-1 row-start-1 w-full h-full m-0 p-0 border-0 outline-none bg-transparent resize-none overflow-hidden text-center text-inherit pointer-events-auto whitespace-pre-wrap;
+  }
+
+  .selection-layer {
+    @apply fixed inset-0 w-screen h-screen pointer-events-none z-10;
   }
 
   .text-muted {

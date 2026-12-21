@@ -1,20 +1,23 @@
 import { useRef, useState } from "react"
 import { createId, createElement, moveElement, isElementEmpty } from "../components/CanvasComps/elements"
-import { boxIntersect, findElementAtPoint, findElementsInCircle, getBoundingBox } from "../components/CanvasComps/geometry"
+import { boxIntersect, findElementAtPoint, findElementsInCircle, getBoundingBox, getRotatedBounds } from "../components/CanvasComps/geometry"
+import { hitHandle, resizeElement, rotateElement } from "../components/CanvasComps/transform"
 import { useDraw } from "../context/DrawContext"
 import { useViewport } from "../context/ViewportContext"
 
-const useCanvasDrawing = (elements, setElements, onGesture) => {
-    const { tool, style, selectedIds, setSelectedIds } = useDraw()
+const useCanvasDrawing = (elements, setElements, onGesture, onStickyCreated) => {
+    const { tool, setTool, style, selectedIds, setSelectedIds } = useDraw()
     const { viewport } = useViewport()
 
     const [drawing, setDrawing] = useState(false)
     const [selectionBox, setSelectionBox] = useState(null)
+    const [activeHandle, setActiveHandle] = useState(null)
 
     const currentIdRef = useRef(null)
     const dragOffsetRef = useRef({})
     const marqueeRef = useRef({ x: 0, y: 0 })
     const lastEraseRef = useRef(null)
+    const transformRef = useRef(null)
 
     const eraseAlong = (from, to) => {
         const radius = style.eraserSize / viewport.scale
@@ -44,6 +47,15 @@ const useCanvasDrawing = (elements, setElements, onGesture) => {
         }
 
         if (tool === "selection") {
+            const selected = selectedIds.length === 1 ? elements.find((ele) => ele.id === selectedIds[0]) : null
+            const handle = selected ? hitHandle(selected, offsetX, offsetY, viewport.scale) : null
+
+            if (handle) {
+                transformRef.current = { handle, start: selected }
+                setActiveHandle(handle)
+                return
+            }
+
             const target = findElementAtPoint(elements, offsetX, offsetY)
             if (target) {
                 const ids = selectedIds.includes(target.id) ? selectedIds : [target.id]
@@ -78,7 +90,7 @@ const useCanvasDrawing = (elements, setElements, onGesture) => {
         setElements([...elements, element])
     }
 
-    const continueDrawing = (offsetX, offsetY) => {
+    const continueDrawing = (offsetX, offsetY, shiftKey) => {
         if (!drawing) return
 
         if (tool === "eraser") {
@@ -89,6 +101,16 @@ const useCanvasDrawing = (elements, setElements, onGesture) => {
         }
 
         if (tool === "selection") {
+            if (transformRef.current) {
+                const { handle, start } = transformRef.current
+                const next = handle === "rotate"
+                    ? rotateElement(start, offsetX, offsetY, shiftKey)
+                    : resizeElement(start, handle, offsetX, offsetY)
+
+                setElements((prev) => prev.map((ele) => (ele.id === start.id ? next : ele)))
+                return
+            }
+
             if (selectionBox) {
                 setSelectionBox({ x1: marqueeRef.current.x, y1: marqueeRef.current.y, x2: offsetX, y2: offsetY })
                 return
@@ -104,6 +126,8 @@ const useCanvasDrawing = (elements, setElements, onGesture) => {
             )
             return
         }
+
+        if (tool === "sticky") return
 
         setElements((prev) =>
             prev.map((ele) => {
@@ -127,6 +151,13 @@ const useCanvasDrawing = (elements, setElements, onGesture) => {
 
         currentIdRef.current = null
         dragOffsetRef.current = {}
+        transformRef.current = null
+        setActiveHandle(null)
+
+        if (drawn?.type === "sticky") {
+            setTool("selection")
+            onStickyCreated?.(drawnId)
+        }
 
         if (selectionBox) {
             const box = {
@@ -136,7 +167,7 @@ const useCanvasDrawing = (elements, setElements, onGesture) => {
                 maxY: Math.max(selectionBox.y1, selectionBox.y2),
             }
 
-            const ids = elements.filter((ele) => boxIntersect(box, getBoundingBox(ele))).map((ele) => ele.id)
+            const ids = elements.filter((ele) => boxIntersect(box, getRotatedBounds(ele))).map((ele) => ele.id)
 
             setSelectedIds(ids)
             setSelectionBox(null)
@@ -148,7 +179,7 @@ const useCanvasDrawing = (elements, setElements, onGesture) => {
         })
     }
 
-    return { startDrawing, continueDrawing, stopDrawing, selectionBox }
+    return { startDrawing, continueDrawing, stopDrawing, selectionBox, activeHandle }
 }
 
 export { useCanvasDrawing }

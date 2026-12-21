@@ -25,7 +25,7 @@ const ChartTooltip = ({ active, payload, label, color, format = plain, labelForm
     if (!active || !payload?.length) return null
 
     return (
-        <div className="rounded-md border border-white/15 bg-dark px-sm py-xs text-xs text-cream shadow-lg">
+        <div className="rounded-[5px] border border-white/15 bg-dark px-sm py-xs text-xs text-cream shadow-lg">
             {label !== undefined && <p className="mb-1 text-cream/70">{labelFormat(label)}</p>}
 
             {payload.map((item) => (

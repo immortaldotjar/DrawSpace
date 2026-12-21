@@ -31,12 +31,49 @@ const getBoundingBox = (el) => {
     }
 }
 
+const getCenter = (box) => ({ x: (box.minX + box.maxX) / 2, y: (box.minY + box.maxY) / 2 })
+
+const rotatePoint = (x, y, cx, cy, angle) => {
+    const cos = Math.cos(angle)
+    const sin = Math.sin(angle)
+    const dx = x - cx
+    const dy = y - cy
+    return { x: cx + dx * cos - dy * sin, y: cy + dx * sin + dy * cos }
+}
+
+const toLocal = (el, x, y) => {
+    if (!el.angle) return { x, y }
+    const center = getCenter(getBoundingBox(el))
+    return rotatePoint(x, y, center.x, center.y, -el.angle)
+}
+
+const getRotatedBounds = (el) => {
+    const box = getBoundingBox(el)
+    if (!el.angle) return box
+
+    const center = getCenter(box)
+    const corners = [
+        [box.minX, box.minY],
+        [box.maxX, box.minY],
+        [box.maxX, box.maxY],
+        [box.minX, box.maxY],
+    ].map(([x, y]) => rotatePoint(x, y, center.x, center.y, el.angle))
+
+    const xs = corners.map((p) => p.x)
+    const ys = corners.map((p) => p.y)
+
+    return { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) }
+}
+
 const isPointInBox = (x, y, box) => {
     return x >= box.minX - 8 && x <= box.maxX + 8 && y >= box.minY - 8 && y <= box.maxY + 8
 }
 
 const findElementAtPoint = (elements, x, y) => {
-    return [...elements].reverse().find((el) => isPointInBox(x, y, getBoundingBox(el)))
+    return [...elements].reverse().find((el) => {
+        const point = toLocal(el, x, y)
+        return isPointInBox(point.x, point.y, getBoundingBox(el))
+    })
 }
 
 const boxIntersect = (a, b) => {
@@ -83,7 +120,8 @@ const getOutline = (el) => {
     ]
 }
 
-const isElementHit = (el, x, y, radius) => {
+const isElementHit = (el, worldX, worldY, radius) => {
+    const { x, y } = toLocal(el, worldX, worldY)
     const reach = radius + (el.strokeWidth ?? 0) / 2
 
     if (el.type === "pencil") return distToPath(x, y, el.points) <= reach
@@ -92,7 +130,7 @@ const isElementHit = (el, x, y, radius) => {
 
     const box = getBoundingBox(el)
 
-    if (el.type === "text") {
+    if (el.type === "text" || el.type === "sticky") {
         const dx = Math.max(box.minX - x, 0, x - box.maxX)
         const dy = Math.max(box.minY - y, 0, y - box.maxY)
         return Math.hypot(dx, dy) <= radius
@@ -109,4 +147,4 @@ const isElementHit = (el, x, y, radius) => {
 const findElementsInCircle = (elements, x, y, radius) =>
     elements.filter((el) => isElementHit(el, x, y, radius)).map((el) => el.id)
 
-export { getBoundingBox, isPointInBox, findElementAtPoint, boxIntersect, distToSegment, isElementHit, findElementsInCircle }
+export { getBoundingBox, getCenter, rotatePoint, toLocal, getRotatedBounds, isPointInBox, findElementAtPoint, boxIntersect, distToSegment, isElementHit, findElementsInCircle }

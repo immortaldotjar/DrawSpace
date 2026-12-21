@@ -18,6 +18,7 @@ const TextLayer = ({ elements, viewport, editingId }) => {
                                 fontFamily: TEXT_FONT,
                                 fontSize: ele.fontSize * viewport.scale,
                                 lineHeight: TEXT_LINE_HEIGHT,
+                                transform: `rotate(${ele.angle ?? 0}rad)`,
                             }}
                         >
                             {ele.text}

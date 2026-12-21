@@ -1,8 +1,6 @@
-import StickIt  from "cozy-stickit"
-
-import { NotebookPen,School,GraduationCap ,CodeXml ,Presentation,LayoutTemplate,Lightbulb,GitBranch} from "@sketchyicons/react";
-
-
+import { NotebookPen, School, GraduationCap, CodeXml, Presentation, LayoutTemplate, Lightbulb, GitBranch } from "@sketchyicons/react"
+import Note from "../Note"
+import looks from "./looks"
 
 const notes = [
   { title: "Notes", icon: <NotebookPen />, text: "Keep quick visual notes that still work with no internet." },
@@ -17,14 +15,18 @@ const notes = [
 
 const Notes = () => {
   return (
-    <div className="flex flex-wrap justify-center gap-xl py-2xl ">
-      {notes.map((note) => (
-        <StickIt key={note.title} title={note.title} icon={note.icon} fontFamily="Handrawn" className={"hover:-rotate-6 transition-all select-none flex justify-center items-center"} >
-          {note.text}
-        </StickIt>
+    <div className="grid gap-xl sm:grid-cols-2 lg:grid-cols-4">
+      {notes.map((note, index) => (
+        <Note
+          key={note.title}
+          {...looks[index]}
+          icon={note.icon}
+          title={note.title}
+          className={`transition-transform hover:z-10 hover:scale-105 ${index % 2 ? "md:mt-lg" : ""}`}
+        >
+          <p>{note.text}</p>
+        </Note>
       ))}
-
-
     </div>
   )
 }
