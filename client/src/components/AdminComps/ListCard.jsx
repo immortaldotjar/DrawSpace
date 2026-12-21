@@ -1,8 +1,8 @@
 const ListCard = ({ title, rows, empty = "Nothing to show" }) => {
     return (
-        <section className="surface panel borderPanel p-md flex flex-col gap-sm bg-dark border border-white/10">
-            <div className="row-sm justify-between">
-                <h2 className="text-sm text-cream">{title}</h2>
+        <section className="flex flex-col gap-sm rounded-[5px] border border-white/10 bg-[#292932] p-md">
+            <div className="flex items-center justify-between border-b border-white/10 pb-sm">
+                <h2 className="font-hand text-xl text-cream">{title}</h2>
             </div>
 
             {rows.length === 0 && <p className="py-md text-center text-sm text-cream/70">{empty}</p>}

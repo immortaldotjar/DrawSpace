@@ -4,7 +4,22 @@ import { pickStyle } from "./styleOptions";
 
 const createId = () => Date.now() * 1000 + Math.floor(Math.random() * 1000)
 
+const STICKY_SIZE = { width: 200, height: 180 }
+
 const createElement = (id, type, x1, y1, x2, y2, style) => {
+  if (type === "sticky") {
+    return {
+      id,
+      type,
+      x1: x1 - STICKY_SIZE.width / 2,
+      y1: y1 - STICKY_SIZE.height / 2,
+      x2: x1 + STICKY_SIZE.width / 2,
+      y2: y1 + STICKY_SIZE.height / 2,
+      text: "",
+      ...pickStyle(type, style),
+    };
+  }
+
   if (type === "pencil") {
     return { id, type, points: [{ x: x1, y: y1 }], ...pickStyle(type, style) };
   }

@@ -1,6 +1,6 @@
 const Input = ({ label, type = "text", name, value, onChange, placeholder }) => {
   return (
-    <label htmlFor={name} className="flex flex-col gap-1 text-sm text-muted">
+    <label htmlFor={name} className="flex flex-col gap-xs text-xl text-chalk/80">
       {label}
       <input
         id={name}
@@ -9,7 +9,7 @@ const Input = ({ label, type = "text", name, value, onChange, placeholder }) => 
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className="input"
+        className="w-full border-b-2 border-dashed border-chalk/40 bg-transparent py-xs text-2xl text-chalk outline-none placeholder:text-chalk/30 focus:border-accent"
       />
     </label>
   )

@@ -1,83 +1,64 @@
-import { motion } from "motion/react";
+import { motion } from "motion/react"
+import Sketch from "../Sketch"
+import Note from "../Note"
+import { Scribble, Arrow } from "../Doodles"
 
-import HeroBG from "../../assets/herobg.webp";
-import Vid from "../../assets/drawspace-vid.webm";
+import HeroBG from "../../assets/herobg.webp"
+import Vid from "../../assets/drawspace-vid.webm"
 
 const Hero = ({ onStart, onNavigate }) => {
   return (
-    <section className="relative h-[80vh] w-full overflow-hidden rounded-md border border-white/30 bg-slate-950 md:h-[80vh] font-hand">
-      <video
-        className="absolute inset-0 h-full w-full md:object-cover "
-        autoPlay
-        loop
-        muted
-        playsInline
-        poster={HeroBG}
+    <section id="home" className="scroll-mt-20 grid items-center gap-xl py-xl md:grid-cols-2 md:gap-2xl md:py-2xl">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="stack-sm gap-lg"
       >
-        <source src={Vid} type="video/webm" className="rounded-2xl border-2 border-amber-50" />
-      </video>
 
-      <div className="absolute inset-0" />
+        <h1 className="text-5xl leading-[0.95] sm:text-6xl lg:text-7xl xl:text-8xl">
+          <span className="block">Your ideas,</span>
 
-      <div className="relative z-10 flex h-full items-center justify-center p-8 text-center text-white md:justify-start md:p-16 md:text-left ">
-        <div className="max-w-full">
+          <span className="relative block w-fit">
+            brought to life.
 
-          <motion.div
-            initial={{ opacity: 0, y: -24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="absolute z-10 top-0 bg-dark/60 right-0 backdrop-blur-xs md:rounded-md p-4 md:p-8 md:m-2 rounded-b-0 border border-white/5"
-          >
-            <div className="max-w-full ">
-              <p className="text-center mb-3 text-sm font-black uppercase tracking-[10px]">
-                Create, sketch, share
-              </p>
+          </span>
+        </h1>
 
-              <h1 className="text-4xl font-black tracking-tight md:text-4xl">
-                Your ideas, brought to life.
-              </h1>
+        <p className="max-w-prose text-2xl text-chalk/80">
+          Turn your concepts into polished visuals with a smooth, collaborative canvas built for creators.
+        </p>
 
-            </div>
-          </motion.div>
+        <div className="row-md flex-wrap pt-sm">
+          <Sketch as="button" onClick={onStart} fill="var(--color-chalk)" className="px-xl py-sm text-2xl text-ink hover:text-brand-dark">
+            Start drawing
+          </Sketch>
 
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="absolute w-full md:w-fit left-0 bottom-0 md:left-0 md:bottom-0 z-10 bg-dark/60 backdrop-blur-xs md:rounded-md p-4 md:p-8 md:m-2 border border-white/5 font-black"
-          >
-            <div className="gap-5 flex justify-center flex-col items-center text-center ">
-              <p className=" w-full text-white md:text-xl text-center font-black flex flex-wrap">
-                Turn your concepts into polished visuals with a smooth, collaborative canvas built for creators.
-              </p>
-
-              <div className="flex w-full items-center justify-center gap-4 ">
-                <button
-                  type="button"
-                  onClick={onStart}
-                  className="rounded-full bg-white px-6 py-3 text-md font-semibold text-slate-900 transition hover:bg-slate-200"
-                >
-                  Start Drawing
-                </button>
-                <a
-                  href="#about"
-                  onClick={(event) => {
-                    event.preventDefault()
-                    onNavigate("about")
-                  }}
-                  className="rounded-full border border-white/50 bg-white/5 px-6 py-3 text-md font-semibold text-white backdrop-blur-sm transition hover:bg-white/10"
-                >
-                  Explore Features
-                </a>
-              </div>
-            </div>
-
-          </motion.div>
+          <Sketch as="button" onClick={() => onNavigate("features")} dashed className="px-xl py-sm text-2xl hover:text-accent">
+            Explore features
+          </Sketch>
         </div>
-      </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, rotate: 6 }}
+        animate={{ opacity: 1, rotate: 2 }}
+        transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
+        className="relative flex justify-center items-center flex-col"
+      >
+        <Note color="var(--color-chalk)"  tilt={0} radius={15} fold={10} padding="15px" tapeStyle="none"  border="stitched" strokeWidth={3}>
+          <video className="aspect-video w-full object-cover rounded" autoPlay loop muted playsInline poster={HeroBG}>
+            <source src={Vid} type="video/webm" />
+          </video>
+        </Note>
+
+        <div className="row-sm mt-sm justify-center text-xl text-accent">
+          The Real canvas, drawn in DrawSpace
+        </div>
+        <Arrow className="w-20 scale-x-200 -rotate-180" />
+      </motion.div>
     </section>
-  );
-};
+  )
+}
 
 export default Hero

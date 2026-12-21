@@ -2,7 +2,7 @@ import { motion } from "motion/react"
 import { useDraw } from "../../context/DrawContext"
 import { COLORS, DEFAULT_STYLE, STYLE_KEYS, STYLE_OPTIONS } from "../CanvasComps/styleOptions"
 
-const DRAW_TOOLS = ["pencil", "line", "rectangle", "ellipse", "eraser"]
+const DRAW_TOOLS = ["pencil", "line", "rectangle", "ellipse", "sticky", "eraser"]
 
 const StylePanel = ({ elements, editing }) => {
     const { tool, style, selectedIds, applyStyle } = useDraw()
@@ -44,7 +44,7 @@ const StylePanel = ({ elements, editing }) => {
 
                     <div className="flex flex-wrap items-center gap-2">
                         {section.kind === "color"
-                            ? COLORS.map((c) => (
+                            ? (section.colors ?? COLORS).map((c) => (
                                 <button
                                     key={c}
                                     onClick={() => applyStyle({ [section.key]: c })}

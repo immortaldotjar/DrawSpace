@@ -1,13 +1,19 @@
+import Sketch from "./Sketch"
+
 const Button = ({ children, type = "button", onClick, variant = "primary", className = "" }) => {
-  const variants = {
-    primary: "btn-dark ",
-    outline: "btn-outline",
-  }
+  const primary = variant === "primary"
 
   return (
-    <button type={type} onClick={onClick} className={`pill text-sm font-medium bg-white/10 ${variants[variant]} ${className}`}>
+    <Sketch
+      as="button"
+      type={type}
+      onClick={onClick}
+      fill={primary ? "var(--color-chalk)" : undefined}
+      dashed={!primary}
+      className={`px-xl py-sm text-2xl ${primary ? "text-ink hover:text-brand-dark" : "hover:text-accent"} ${className}`}
+    >
       {children}
-    </button>
+    </Sketch>
   )
 }
 

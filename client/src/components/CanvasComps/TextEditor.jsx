@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { TEXT_FONT, TEXT_LINE_HEIGHT } from './text'
 
-const TextEditor = ({ left, top, initialText, fontSize, color, scale, onCommit }) => {
+const TextEditor = ({ left, top, initialText, fontSize, color, scale, angle = 0, onCommit }) => {
 
     const fieldRef = useRef(null)
     const doneRef = useRef(false)
@@ -56,6 +56,7 @@ const TextEditor = ({ left, top, initialText, fontSize, color, scale, onCommit }
                 fontFamily:TEXT_FONT,
                 fontSize : fontSize * scale,
                 lineHeight :  TEXT_LINE_HEIGHT,
+                transform: `rotate(${angle}rad)`,
                 minWidth : 2,
                 minHeight :fontSize * scale *TEXT_LINE_HEIGHT
             }}

@@ -17,6 +17,7 @@ import { TbTexture as Hachure } from "react-icons/tb";
 import { IoMdGrid as CrossHatch } from "react-icons/io";
 
 const COLORS = ["#ffffff", "#e03131", "#2f9e34", "#1971c2", "#f08c00"]
+const NOTE_COLORS = ["#fff3b0", "#ffd9e2", "#cdeedb", "#d2e4fb", "#e2d8fa", "#ffd9bf"]
 
 const DEFAULT_STYLE = {
     color: COLORS[0],
@@ -27,6 +28,7 @@ const DEFAULT_STYLE = {
     fillStyle: "none",
     fillColor: COLORS[3],
     fontSize: TEXT_SIZE,
+    noteColor: NOTE_COLORS[0],
 
     eraserSize: 16,
 
@@ -34,7 +36,7 @@ const DEFAULT_STYLE = {
 }
 
 const STROKE_KEYS = ["color", "strokeWidth", "strokeStyle"]
-const SHAPE_KEYS = [...STROKE_KEYS, "roughness", "fillStyle", "fillColor"]
+const SHAPE_KEYS = [...STROKE_KEYS, "roughness", "fillStyle", "fillColor", "fontSize"]
 
 const STYLE_KEYS = {
     pencil: STROKE_KEYS,
@@ -42,6 +44,7 @@ const STYLE_KEYS = {
     rectangle: SHAPE_KEYS,
     ellipse: SHAPE_KEYS,
     text: ["color", "fontSize"],
+    sticky: ["noteColor", "fontSize"],
 
     eraser: ["eraserSize"],
 }
@@ -96,6 +99,7 @@ const STYLE_OPTIONS = [
         ],
     },
     { key: "fillColor", label: "Fill color", kind: "color" },
+    { key: "noteColor", label: "Note color", kind: "color", colors: NOTE_COLORS },
     {
         key: "fontSize",
         label: "Font size",
@@ -119,4 +123,4 @@ const STYLE_OPTIONS = [
     },
 ]
 
-export { COLORS, DEFAULT_STYLE, STYLE_KEYS, STYLE_OPTIONS, pickStyle }
+export { COLORS, NOTE_COLORS, DEFAULT_STYLE, STYLE_KEYS, STYLE_OPTIONS, pickStyle }

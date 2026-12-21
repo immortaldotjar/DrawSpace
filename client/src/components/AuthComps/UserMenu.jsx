@@ -27,18 +27,16 @@ const UserMenu = ({ user, onSignout, className = "fixed top-1.5 right-xs z-20" ,
         <div ref={ref} className={className}>
             <button
                 onClick={() => setOpen((open) => !open)}
-                className={`h-full  text-white font-extrabold borderPanel hover:bg-white/10 ${bg} flex justify-center items-center gap-4 px-3 py-1 font-hand `}
+                className={`h-full  text-white font-extrabold borderPanel hover:bg-white/10 ${bg} flex justify-center items-center gap-4 px-5 py-2 font-hand rounded-lg`}
             >
 
-                <User className="ringBtn ring-white/10 rounded-xs " />
+                <User className=" rounded-full " />
 
                 {user.name?.split(" ")[0]?.charAt(0).toUpperCase() + user.name?.split(" ")[0]?.slice(1).toLowerCase()}
             </button>
 
             <AnimatePresence>
                 {open && (
-
-
                     <motion.div
                         initial={{ opacity: 0, y: -8 }}
                         animate={{ opacity: 1, y: 0 }}

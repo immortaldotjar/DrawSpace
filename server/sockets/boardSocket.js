@@ -10,7 +10,7 @@ const loading = new Map()
 
 const SAVE_DELAY = 1500
 const MAX_OPS = 2000
-const TYPES = ["pencil", "line", "rectangle", "ellipse", "text"]
+const TYPES = ["pencil", "line", "rectangle", "ellipse", "text", "sticky"]
 
 
 const MAX_EVENTS_PER_SECOND = 100

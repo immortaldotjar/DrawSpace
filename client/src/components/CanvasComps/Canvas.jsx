@@ -2,14 +2,19 @@ import { useEffect, useRef, useState } from "react"
 import rough from "roughjs"
 import { useDraw } from "../../context/DrawContext"
 import { useViewport } from "../../context/ViewportContext"
-import { renderElem, renderSelection, renderMarquee } from "./renderElems"
+import { renderElem } from "./renderElems"
 import { screenToWorld } from "./viewport"
-import { findElementAtPoint, getBoundingBox } from "./geometry"
+import { findElementAtPoint } from "./geometry"
+import { hitHandle, getHandleCursor } from "./transform"
 import { useCanvasDrawing } from "../../hooks/useCanvasDrawing"
 import { createTextElement , createId } from "./elements"
 import { pickStyle } from "./styleOptions"
 import TextEditor from "./TextEditor"
 import TextLayer from "./TextLayer"
+import StickyLayer from "./StickyLayer"
+import ShapeTextLayer from "./ShapeTextLayer"
+import { SHAPE_TEXT_TYPES } from "./text"
+import SelectionLayer from "./SelectionLayer"
 
 
 
@@ -26,12 +31,48 @@ const Canvas = ({ elements, setElements, onGesture }) => {
     const { tool, style, selectedIds, setSelectedIds, applyRef } = useDraw()
     const { viewport, setViewport } = useViewport()
 
-    const { startDrawing, continueDrawing, stopDrawing, selectionBox } = useCanvasDrawing(elements, setElements, onGesture)
+    const [stickyEditing, setStickyEditing] = useState(null)
+    const [shapeEditing, setShapeEditing] = useState(null)
+    const [hoverHandle, setHoverHandle] = useState(null)
+
+    const { startDrawing, continueDrawing, stopDrawing, selectionBox, activeHandle } = useCanvasDrawing(elements, setElements, onGesture, setStickyEditing)
 
     const [spacePressed, setSpacePressed] = useState(false)
     const [isPanning, setIsPanning] = useState(false)
 
     const [editing, setEditing] = useState(null)
+
+    const busy = editing || stickyEditing || shapeEditing
+
+    const startEdit = (target) => {
+        if (target.type === "sticky") {
+            setSelectedIds([target.id])
+            setStickyEditing(target.id)
+            return true
+        }
+
+        if (SHAPE_TEXT_TYPES.includes(target.type)) {
+            setSelectedIds([target.id])
+            setShapeEditing(target.id)
+            return true
+        }
+
+        if (target.type === "text") {
+            setSelectedIds([])
+            setEditing({
+                id: target.id,
+                x: target.x,
+                y: target.y,
+                text: target.text,
+                fontSize: target.fontSize,
+                color: target.color,
+                angle: target.angle ?? 0,
+            })
+            return true
+        }
+
+        return false
+    }
 
     useEffect(() => {
         applyRef.current = (patch) => {
@@ -68,29 +109,17 @@ const Canvas = ({ elements, setElements, onGesture }) => {
 
         renderElem(rc, elements)
 
-        selectedIds.forEach((id) => {
-            const selected = elements.find((ele) => ele.id === id)
-            if (selected) renderSelection(ctx, getBoundingBox(selected), viewport.scale)
-        })
-
-        if (selectionBox) {
-            const box = {
-                minX: Math.min(selectionBox.x1, selectionBox.x2),
-                minY: Math.min(selectionBox.y1, selectionBox.y2),
-                maxX: Math.max(selectionBox.x1, selectionBox.x2),
-                maxY: Math.max(selectionBox.y1, selectionBox.y2),
-            }
-
-            renderMarquee(ctx, box, viewport.scale)
-        }
-
         ctx.restore()
-    }, [elements, selectedIds, viewport, selectionBox])
+    }, [elements, viewport])
 
     useEffect(() => {
         const handleKeyDown = (e) => {
             if (isTyping(e)) return
             if (e.code === "Space") setSpacePressed(true)
+            if (e.key === "Enter" && selectedIds.length === 1) {
+                const target = elements.find((ele) => ele.id === selectedIds[0])
+                if (target && startEdit(target)) e.preventDefault()
+            }
             if ((e.key === "Delete" || e.key === "Backspace") && selectedIds.length) {
                 setElements((prev) => prev.filter((ele) => !selectedIds.includes(ele.id)))
                 setSelectedIds([])
@@ -108,7 +137,7 @@ const Canvas = ({ elements, setElements, onGesture }) => {
             window.removeEventListener("keydown", handleKeyDown)
             window.removeEventListener("keyup", handleKeyUp)
         }
-    }, [selectedIds, setElements, setSelectedIds])
+    })
 
     useEffect(() => {
         const canvas = canvasRef.current
@@ -151,7 +180,11 @@ const Canvas = ({ elements, setElements, onGesture }) => {
             }
 
             const world = screenToWorld(offsetX, offsetY, viewport)
-            continueDrawing(world.x, world.y)
+            continueDrawing(world.x, world.y, e.shiftKey)
+
+            const selected = tool === "selection" && selectedIds.length === 1 ? elements.find((ele) => ele.id === selectedIds[0]) : null
+            const handle = selected ? hitHandle(selected, world.x, world.y, viewport.scale) : null
+            setHoverHandle((prev) => (prev === handle ? prev : handle))
         }
 
         const handleWindowMouseUp = () => {
@@ -166,10 +199,10 @@ const Canvas = ({ elements, setElements, onGesture }) => {
             window.removeEventListener("mousemove", handleWindowMouseMove)
             window.removeEventListener("mouseup", handleWindowMouseUp)
         }
-    }, [isPanning, viewport, continueDrawing, stopDrawing, setViewport])
+    }, [isPanning, viewport, continueDrawing, stopDrawing, setViewport, tool, selectedIds, elements])
 
     const handleMouseDown = (e) => {
-        if (editing) return
+        if (busy) return
 
         if (spacePressed) {
             setIsPanning(true)
@@ -181,24 +214,14 @@ const Canvas = ({ elements, setElements, onGesture }) => {
     }
 
     const handleDbClick = (e) => {
-        if (spacePressed || editing) return
+        if (spacePressed || busy) return
 
         const world = screenToWorld(e.nativeEvent.offsetX, e.nativeEvent.offsetY, viewport)
         const target = findElementAtPoint(elements, world.x, world.y)
 
-        setSelectedIds([])
+        if (target && startEdit(target)) return
 
-        if (target && target.type === "text") {
-            setEditing({
-                id: target.id,
-                x: target.x,
-                y: target.y,
-                text: target.text,
-                fontSize: target.fontSize,
-                color: target.color,
-            })
-            return
-        }
+        setSelectedIds([])
 
         setEditing({
             id: null,
@@ -208,6 +231,16 @@ const Canvas = ({ elements, setElements, onGesture }) => {
             fontSize: style.fontSize,
             color: style.color,
         })
+    }
+
+    const handleStickyCommit = (id, text) => {
+        setElements((prev) => prev.map((ele) => (ele.id === id ? { ...ele, text } : ele)))
+        setStickyEditing(null)
+    }
+
+    const handleShapeCommit = (id, text) => {
+        setElements((prev) => prev.map((ele) => (ele.id === id ? { ...ele, text } : ele)))
+        setShapeEditing(null)
     }
 
     const handleTextCommit = (val) => {
@@ -227,6 +260,10 @@ const Canvas = ({ elements, setElements, onGesture }) => {
         setEditing(null)
     }
 
+    const handle = activeHandle ?? hoverHandle
+    const handleElement = handle ? elements.find((ele) => ele.id === selectedIds[0]) : null
+    const handleCursor = handleElement ? getHandleCursor(handle, handleElement.angle) : undefined
+
     const cursorClass = spacePressed
         ? isPanning
             ? "cursor-grabbing"
@@ -242,8 +279,18 @@ const Canvas = ({ elements, setElements, onGesture }) => {
                 onMouseDown={handleMouseDown}
                 onDoubleClick={handleDbClick}
                 className={`canvas-full ${cursorClass}`}
+                style={{ cursor: handleCursor }}
             />
             <TextLayer elements={elements} viewport={viewport} editingId={editing?.id} />
+            <StickyLayer elements={elements} viewport={viewport} editingId={stickyEditing} onCommit={handleStickyCommit} />
+            <ShapeTextLayer elements={elements} viewport={viewport} editingId={shapeEditing} onCommit={handleShapeCommit} />
+            <SelectionLayer
+                elements={elements}
+                selectedIds={selectedIds}
+                viewport={viewport}
+                selectionBox={selectionBox}
+                showHandles={tool === "selection" && !busy}
+            />
             {editing && (
                 <TextEditor
                     key={editing.id ?? "new"}
@@ -253,6 +300,7 @@ const Canvas = ({ elements, setElements, onGesture }) => {
                     fontSize={editing.fontSize}
                     color={editing.color}
                     scale={viewport.scale}
+                    angle={editing.angle}
                     onCommit={handleTextCommit}
                 />
             )}

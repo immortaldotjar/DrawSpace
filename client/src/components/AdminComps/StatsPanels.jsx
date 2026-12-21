@@ -30,39 +30,42 @@ const OverviewPanel = ({ stats }) => {
 
     return (
         <>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-md">
+            <div className="grid grid-cols-2 gap-md xl:grid-cols-4">
                 <StatCard label="Total users" value={formatNumber(totals.users)} icon={<Users />} accent={BLUE} />
                 <StatCard label="Total boards" value={formatNumber(totals.boards)} icon={<Layers />} accent={BLUE} />
                 <StatCard label="Daily active" value={formatNumber(activity.dau)} icon={<Activity />} accent={YELLOW} />
                 <StatCard label="Monthly active" value={formatNumber(activity.mau)} icon={<Calendar />} accent={PINK} />
+            </div>
+
+            <div className="grid grid-cols-2 gap-md lg:grid-cols-4">
                 <StatCard label="Created today" value={formatNumber(boards.createdToday)} icon={<Average />} accent={BLUE} />
                 <StatCard label="Board lifespan" value={`${boards.avgLifespanDays}d`} icon={<Calendar />} accent={PEACH} />
                 <StatCard label="Shared boards" value={formatNumber(totals.sharedBoards)} icon={<Share />} accent={LILAC} />
                 <StatCard label="Invite reach" value={`${sharing.reach}%`} icon={<Link />} accent={YELLOW} />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-md">
-                <ChartCard title="New users">
+            <div className="grid grid-cols-1 gap-md lg:grid-cols-12">
+                <ChartCard title="New users" className="lg:col-span-7">
                     <TrendArea data={stats.signups} />
                 </ChartCard>
 
-                <ChartCard title="Boards created">
+                <ChartCard title="Boards created" className="lg:col-span-5">
                     <DayBars data={stats.boardsCreated} />
                 </ChartCard>
 
-                <ChartCard title="Boards per user">
+                <ChartCard title="Boards per user" className="lg:col-span-5">
                     <RankBars data={stats.boardsByUser} valueKey="boards" name="Boards" />
                 </ChartCard>
 
-                <ChartCard title="Users by number of boards">
+                <ChartCard title="Users by number of boards" className="lg:col-span-7">
                     <Distribution data={stats.distribution} valueKey="users" name="Users" />
                 </ChartCard>
 
-                <ChartCard title="Private vs shared boards">
+                <ChartCard title="Private vs shared boards" className="lg:col-span-6">
                     <Donut data={sharing.boards} nameKey="name" valueKey="value" centerLabel="boards" />
                 </ChartCard>
 
-                <ChartCard title="Solo vs collaborative boards">
+                <ChartCard title="Solo vs collaborative boards" className="lg:col-span-6">
                     <Donut data={sharing.collaboration} nameKey="name" valueKey="value" centerLabel="boards" />
                 </ChartCard>
             </div>
@@ -88,12 +91,12 @@ const StoragePanel = ({ stats }) => {
                 <StatCard label="Stale boards" value={formatNumber(boards.cleanup.stale)} icon={<Trash />} accent={PEACH} />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-md">
-                <ChartCard title="Storage per user">
+            <div className="grid grid-cols-1 gap-md lg:grid-cols-12">
+                <ChartCard title="Storage per user" className="lg:col-span-7">
                     <RankBars data={stats.storageByUser} valueKey="bytes" name="Size" color={BLUE} format={formatBytes} />
                 </ChartCard>
 
-                <ChartCard title="Boards by size">
+                <ChartCard title="Boards by size" className="lg:col-span-5">
                     <Distribution data={stats.sizeBuckets} valueKey="boards" name="Boards" color={BLUE} />
                 </ChartCard>
             </div>
