@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { SHAPE_TEXT_TYPES, SHAPE_TEXT_PAD, ELLIPSE_TEXT_RATIO, TEXT_FONT, TEXT_LINE_HEIGHT } from "./text"
+import { SHAPE_TEXT_TYPES, SHAPE_TEXT_PAD, ELLIPSE_TEXT_RATIO, getFontFamily, TEXT_LINE_HEIGHT } from "./text"
 
 const ShapeField = ({ initial, onCommit }) => {
     const [value, setValue] = useState(initial)
@@ -53,7 +53,7 @@ const ShapeTextLayer = ({ elements, viewport, editingId, onCommit }) => (
                                     width: innerWidth,
                                     height: innerHeight,
                                     color: ele.color,
-                                    fontFamily: TEXT_FONT,
+                                    fontFamily: getFontFamily(ele.font),
                                     fontSize: ele.fontSize,
                                     lineHeight: TEXT_LINE_HEIGHT,
                                 }}

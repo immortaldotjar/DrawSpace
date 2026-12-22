@@ -1,5 +1,5 @@
 import StickIt from "cozy-stickit"
-import { TEXT_FONT } from "./text"
+import { getFontFamily } from "./text"
 
 const INK = "#232329"
 
@@ -30,7 +30,7 @@ const StickyLayer = ({ elements, viewport, editingId, onCommit }) => (
                             color={ele.noteColor}
                             textColor={INK}
                             stroke={INK}
-                            fontFamily={TEXT_FONT}
+                            fontFamily={getFontFamily(ele.font)}
                             tapeStyle="none"
                             fold={20}
                             radius={8}
@@ -44,13 +44,13 @@ const StickyLayer = ({ elements, viewport, editingId, onCommit }) => (
                                     defaultValue={ele.text}
                                     spellCheck={false}
                                     className="sticky-field"
-                                    style={{ fontSize: ele.fontSize, fontFamily: TEXT_FONT }}
+                                    style={{ fontSize: ele.fontSize, fontFamily: getFontFamily(ele.font) }}
                                     onFocus={(e) => e.target.setSelectionRange(e.target.value.length, e.target.value.length)}
                                     onBlur={(e) => onCommit(ele.id, e.target.value)}
                                     onKeyDown={(e) => e.key === "Escape" && e.target.blur()}
                                 />
                             ) : (
-                                <div className="sticky-text" style={{ fontSize: ele.fontSize }}>{ele.text}</div>
+                                <span className="sticky-text" style={{ fontSize: ele.fontSize }}>{ele.text}</span>
                             )}
                         </StickIt>
                     </div>
