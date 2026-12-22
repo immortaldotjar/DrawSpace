@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
-import { TEXT_FONT, TEXT_LINE_HEIGHT } from './text'
+import { getFontFamily, TEXT_LINE_HEIGHT } from './text'
 
-const TextEditor = ({ left, top, initialText, fontSize, color, scale, angle = 0, onCommit }) => {
+const TextEditor = ({ left, top, initialText, fontSize, font, color, scale, angle = 0, onCommit }) => {
 
     const fieldRef = useRef(null)
     const doneRef = useRef(false)
@@ -26,7 +26,7 @@ const TextEditor = ({ left, top, initialText, fontSize, color, scale, angle = 0,
 
     useEffect(() => {
     resize()
-}, [scale, fontSize])
+}, [scale, fontSize, font])
 
     const finish = () => {
         if(doneRef.current) return
@@ -53,7 +53,7 @@ const TextEditor = ({ left, top, initialText, fontSize, color, scale, angle = 0,
                 left,
                 top,
                 color,
-                fontFamily:TEXT_FONT,
+                fontFamily: getFontFamily(font),
                 fontSize : fontSize * scale,
                 lineHeight :  TEXT_LINE_HEIGHT,
                 transform: `rotate(${angle}rad)`,

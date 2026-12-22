@@ -65,6 +65,7 @@ const Canvas = ({ elements, setElements, onGesture }) => {
                 y: target.y,
                 text: target.text,
                 fontSize: target.fontSize,
+                font: target.font,
                 color: target.color,
                 angle: target.angle ?? 0,
             })
@@ -229,6 +230,7 @@ const Canvas = ({ elements, setElements, onGesture }) => {
             y: world.y,
             text: "",
             fontSize: style.fontSize,
+            font: style.font,
             color: style.color,
         })
     }
@@ -245,7 +247,7 @@ const Canvas = ({ elements, setElements, onGesture }) => {
 
     const handleTextCommit = (val) => {
         const isEmpty = val.trim() === ""
-        const textStyle = { fontSize: editing.fontSize, color: editing.color }
+        const textStyle = { fontSize: editing.fontSize, font: editing.font, color: editing.color }
 
         if (editing.id && isEmpty) {
             setElements((prev) => prev.filter((ele) => ele.id !== editing.id))
@@ -298,6 +300,7 @@ const Canvas = ({ elements, setElements, onGesture }) => {
                     top={editing.y * viewport.scale + viewport.y}
                     initialText={editing.text}
                     fontSize={editing.fontSize}
+                    font={editing.font}
                     color={editing.color}
                     scale={viewport.scale}
                     angle={editing.angle}

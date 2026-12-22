@@ -1,4 +1,4 @@
-import { TEXT_SIZE } from "./text"
+import { TEXT_SIZE, DEFAULT_FONT, FONT_FAMILIES } from "./text"
 
 import { TbLineDashed as Dashed, TbLineDotted as Dotted } from "react-icons/tb";
 
@@ -28,6 +28,7 @@ const DEFAULT_STYLE = {
     fillStyle: "none",
     fillColor: COLORS[3],
     fontSize: TEXT_SIZE,
+    font: DEFAULT_FONT,
     noteColor: NOTE_COLORS[0],
 
     eraserSize: 16,
@@ -36,15 +37,15 @@ const DEFAULT_STYLE = {
 }
 
 const STROKE_KEYS = ["color", "strokeWidth", "strokeStyle"]
-const SHAPE_KEYS = [...STROKE_KEYS, "roughness", "fillStyle", "fillColor", "fontSize"]
+const SHAPE_KEYS = [...STROKE_KEYS, "roughness", "fillStyle", "fillColor", "font", "fontSize"]
 
 const STYLE_KEYS = {
     pencil: STROKE_KEYS,
     line: [...STROKE_KEYS, "roughness"],
     rectangle: SHAPE_KEYS,
     ellipse: SHAPE_KEYS,
-    text: ["color", "fontSize"],
-    sticky: ["noteColor", "fontSize"],
+    text: ["color", "font", "fontSize"],
+    sticky: ["noteColor", "font", "fontSize"],
 
     eraser: ["eraserSize"],
 }
@@ -100,6 +101,15 @@ const STYLE_OPTIONS = [
     },
     { key: "fillColor", label: "Fill color", kind: "color" },
     { key: "noteColor", label: "Note color", kind: "color", colors: NOTE_COLORS },
+    {
+        key: "font",
+        label: "Font",
+        options: [
+            { value: "hand", label: <span style={{ fontFamily: FONT_FAMILIES.hand }}>Aa</span> },
+            { value: "nunito", label: <span style={{ fontFamily: FONT_FAMILIES.nunito }}>Aa</span> },
+            { value: "mono", label: <span style={{ fontFamily: FONT_FAMILIES.mono }}>Aa</span> },
+        ],
+    },
     {
         key: "fontSize",
         label: "Font size",

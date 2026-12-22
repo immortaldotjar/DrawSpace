@@ -1,6 +1,12 @@
 const measureCtx = document.createElement("canvas").getContext("2d")
 
-const TEXT_FONT = "Handrawn"  
+const FONT_FAMILIES = {
+    hand: "Handrawn",
+    nunito: '"Nunito Variable"',
+    mono: 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace',
+}
+const DEFAULT_FONT = "hand"
+const getFontFamily = (key) => FONT_FAMILIES[key] ?? FONT_FAMILIES[DEFAULT_FONT]
 const TEXT_SIZE = 20
 const TEXT_LINE_HEIGHT = 1.25
 const SHAPE_TEXT_TYPES = ["rectangle", "ellipse"]
@@ -8,7 +14,7 @@ const SHAPE_TEXT_PAD = 8
 const ELLIPSE_TEXT_RATIO = Math.SQRT1_2
 
 const getTextSize = (ele) => {
-    measureCtx.font = `${ele.fontSize}px ${TEXT_FONT}`
+    measureCtx.font = `${ele.fontSize}px ${getFontFamily(ele.font)}`
     const lines = ele.text.split("\n")
 
     const width = Math.max(...lines.map((line) => {
@@ -22,5 +28,6 @@ const getTextSize = (ele) => {
 }
 
 
+Object.values(FONT_FAMILIES).forEach((family) => document.fonts.load(`${TEXT_SIZE}px ${family}`))
 
-export { TEXT_FONT, TEXT_SIZE, TEXT_LINE_HEIGHT, SHAPE_TEXT_TYPES, SHAPE_TEXT_PAD, ELLIPSE_TEXT_RATIO, getTextSize }
+export { FONT_FAMILIES, DEFAULT_FONT, getFontFamily, TEXT_SIZE, TEXT_LINE_HEIGHT, SHAPE_TEXT_TYPES, SHAPE_TEXT_PAD, ELLIPSE_TEXT_RATIO, getTextSize }

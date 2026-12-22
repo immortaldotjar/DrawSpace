@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource-variable/nunito";
 
 @font-face {
   font-family: "Handrawn";
@@ -176,7 +177,7 @@ body {
   }
 
   .sticky-text {
-    @apply size-full overflow-hidden whitespace-pre-wrap wrap-break-word;
+    @apply block size-full overflow-hidden whitespace-pre-wrap wrap-break-word;
   }
 
   .sticky-field {

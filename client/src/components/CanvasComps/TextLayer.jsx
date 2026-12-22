@@ -1,4 +1,4 @@
-import { TEXT_FONT, TEXT_LINE_HEIGHT } from './text'
+import { getFontFamily, TEXT_LINE_HEIGHT } from './text'
 
 
 const TextLayer = ({ elements, viewport, editingId }) => {
@@ -15,7 +15,7 @@ const TextLayer = ({ elements, viewport, editingId }) => {
                                 top: ele.y * viewport.scale + viewport.y,
 
                                 color: ele.color,
-                                fontFamily: TEXT_FONT,
+                                fontFamily: getFontFamily(ele.font),
                                 fontSize: ele.fontSize * viewport.scale,
                                 lineHeight: TEXT_LINE_HEIGHT,
                                 transform: `rotate(${ele.angle ?? 0}rad)`,
