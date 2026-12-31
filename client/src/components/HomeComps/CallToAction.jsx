@@ -4,7 +4,7 @@ import { Scribble } from "../Doodles"
 const CallToAction = ({ onStart }) => {
   return (
     <section className="py-2xl">
-      <Sketch dashed stroke="var(--color-accent)" className="stack-sm items-center gap-lg px-lg py-2xl text-center">
+      <Sketch dashed stroke="var(--color-accent)" className="stack-sm items-center gap-lg px-lg py-2xl text-center rounded">
         <h2 className="text-5xl md:text-7xl">
           Got an idea?{" "}
           <span className="relative inline-block">

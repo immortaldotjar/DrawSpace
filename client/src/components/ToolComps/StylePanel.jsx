@@ -35,7 +35,7 @@ const StylePanel = ({ elements, editing }) => {
             initial={{ opacity: 0, x: 12 }}
             animate={{ opacity: 1, x: 0 }}
             onMouseDown={(e) => e.preventDefault()}
-            className="fixed right-xs top-1/2 -translate-y-1/2 w-50 max-h-[90dvh] overflow-y-auto scroll surface panel borderPanel z-10 flex flex-col gap-sm p-4"
+            className="fixed right-xs top-1/2 -translate-y-1/2 w-50 max-h-[50dvh] overflow-y-auto scroll surface panel borderPanel z-10 flex flex-col gap-sm p-4"
         >
             
             {sections.map((section) => (

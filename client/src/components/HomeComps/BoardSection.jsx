@@ -21,7 +21,7 @@ const BoardSection = ({ onStart }) => {
     <Section id="board" kicker="01" title="Your boards">
       <div className="grid items-center gap-2xl md:grid-cols-[1fr_2fr]">
         <div className="stack-sm gap-lg">
-          <p className="text-2xl text-chalk/80">
+          <p className="text-2xl text-chalk/80 ">
             Every great idea begins somewhere. Capture yours on an endless canvas that never runs out of room. No sign-up, no barriers, just you and your imagination.
           </p>
 

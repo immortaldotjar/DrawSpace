@@ -16,6 +16,12 @@ import { TbTexture as Hachure } from "react-icons/tb";
 
 import { IoMdGrid as CrossHatch } from "react-icons/io";
 
+import { FaPencil as DefText} from "react-icons/fa6";
+
+import { IoCode as CodeText} from "react-icons/io5";
+
+import { FaFont as NormalText} from "react-icons/fa";
+
 const COLORS = ["#ffffff", "#e03131", "#2f9e34", "#1971c2", "#f08c00"]
 const NOTE_COLORS = ["#fff3b0", "#ffd9e2", "#cdeedb", "#d2e4fb", "#e2d8fa", "#ffd9bf"]
 
@@ -32,7 +38,6 @@ const DEFAULT_STYLE = {
     noteColor: NOTE_COLORS[0],
 
     eraserSize: 16,
-
 
 }
 
@@ -105,9 +110,9 @@ const STYLE_OPTIONS = [
         key: "font",
         label: "Font",
         options: [
-            { value: "hand", label: <span style={{ fontFamily: FONT_FAMILIES.hand }}>Aa</span> },
-            { value: "nunito", label: <span style={{ fontFamily: FONT_FAMILIES.nunito }}>Aa</span> },
-            { value: "mono", label: <span style={{ fontFamily: FONT_FAMILIES.mono }}>Aa</span> },
+            { value: "hand", label: <span style={{ fontFamily: FONT_FAMILIES.hand }}><DefText/></span> },
+            { value: "nunito", label: <span style={{ fontFamily: FONT_FAMILIES.nunito }}><NormalText/></span> },
+            { value: "mono", label: <span style={{ fontFamily: FONT_FAMILIES.mono }}><CodeText/></span> },
         ],
     },
     {

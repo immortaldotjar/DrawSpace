@@ -1,4 +1,4 @@
-import { PencilSparkles as Pencil, Eraser, Circle, Square as Rectangle, Slash as Line, MousePointerClick as Select } from "@sketchyicons/react"
+import { PencilSparkles as Pencil, Eraser, Circle, Square as Rectangle, Slash as Line, MousePointerClick as Select,StickyNote as SNote,Palette ,BrushCleaning as Clear} from "@sketchyicons/react"
 import Section from "../Section"
 import Note from "../Note"
 import looks from "./looks"
@@ -10,6 +10,10 @@ const tools = [
   { name: "Ellipse", key: "O", icon: <Circle /> },
   { name: "Pencil", key: "P", icon: <Pencil /> },
   { name: "Eraser", key: "E", icon: <Eraser /> },
+  { name: "Sticky Notes", key: "N", icon: <SNote /> },
+  { name: "Palette", key: "]", icon: <Palette /> },
+  { name: "Clear All", key: "Ctrl+Delete", icon: <Clear /> },
+  
 ]
 
 const styles = [

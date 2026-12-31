@@ -30,6 +30,7 @@ const Sketch = ({
           fillStyle: "solid",
           strokeLineDash: dashed ? [12, 9] : undefined,
           seed: 5,
+          
         })
       )
     }
