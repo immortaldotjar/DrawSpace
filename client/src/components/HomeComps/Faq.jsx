@@ -12,13 +12,14 @@ const Faq = () => {
     <Section id="faq" kicker="06" title="Questions">
       <div className="flex flex-col">
         {questions.map((item) => (
-          <details key={item.q} className="group border-b border-dashed border-chalk/30 py-md">
+          <details key={item.q} className="group border-b border-dashed border-chalk/30 py-md transition-all ease-in-out">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-md text-3xl hover:text-accent">
               {item.q}
-              <span className="text-4xl text-accent transition-transform group-open:rotate-45">+</span>
+              <span className="text-4xl text-accent transition-transform group-open:rotate-45 ease-in-out">+</span>
             </summary>
             <p className="max-w-3xl pt-sm text-xl text-chalk/80">{item.a}</p>
           </details>
+          
         ))}
       </div>
     </Section>
