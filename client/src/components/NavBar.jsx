@@ -4,6 +4,8 @@ import { useNavigate } from "react-router"
 import UserMenu from "./AuthComps/UserMenu"
 import Sketch from "./Sketch"
 
+import icon from "../assets/favicon.svg"
+
 const links = [
   { label: "Home", id: "home" },
   { label: "Board", id: "board" },
@@ -19,7 +21,7 @@ const Navbar = ({ onStart, onNavigate }) => {
     <header className="sticky top-0 z-30 border-b border-dashed border-chalk/30 bg-ink/95">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-sm px-md font-hand text-chalk md:gap-md md:px-xl">
         <button onClick={() => onNavigate("home")} className="row-sm shrink-0 text-2xl md:text-3xl">
-          <Draw className="text-accent" />
+          <img src={icon} alt="drawspace icon" height={80} width={80}/>
           DrawSpace
         </button>
 
